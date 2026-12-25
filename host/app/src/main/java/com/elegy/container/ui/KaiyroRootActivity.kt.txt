@@ -1,0 +1,2976 @@
+package com.elegy.container.ui
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.AddAlarm
+import androidx.compose.material.icons.rounded.AddBox
+import androidx.compose.material.icons.rounded.AirplanemodeActive
+import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoMode
+import androidx.compose.material.icons.rounded.AvTimer
+import androidx.compose.material.icons.rounded.BatteryChargingFull
+import androidx.compose.material.icons.rounded.BatteryStd
+import androidx.compose.material.icons.rounded.Bluetooth
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Brightness6
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Calculate
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.CenterFocusStrong
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.CleaningServices
+import androidx.compose.material.icons.rounded.Clear
+import androidx.compose.material.icons.rounded.ClearAll
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Crop
+import androidx.compose.material.icons.rounded.CropSquare
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.DeveloperMode
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.FlashlightOff
+import androidx.compose.material.icons.rounded.FlashlightOn
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Gesture
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.InstallMobile
+import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.MedicalServices
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Minimize
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Nfc
+import androidx.compose.material.icons.rounded.NoteAdd
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.NotificationsNone
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
+import androidx.compose.material.icons.rounded.Pin
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.PushPin
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material.icons.rounded.Screenshot
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Send
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ShoppingBag
+import androidx.compose.material.icons.rounded.SignalCellularAlt
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Splitscreen
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.Videocam
+import androidx.compose.material.icons.rounded.ViewAgenda
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.VolumeOff
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.VpnKey
+import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.WifiTethering
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import java.util.UUID
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+import kotlin.random.Random
+
+/**
+ * Self-contained standalone Virtual Operating System Activity.
+ * Copy and paste this single file into any Jetpack Compose Material 3 Android project
+ * (requires activity-compose, compose-material3, and material-icons-extended).
+ */
+class KaiyroRootActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            KaiyroOsRootHost()
+        }
+    }
+}
+
+// ================================================================================================
+// 1. THEME, DESIGN TOKENS & SELECTIVE LIQUID GLASS
+// ================================================================================================
+
+private val KaiyroVoidBlack = Color(0xFF06080F)
+private val KaiyroObsidianSurface = Color(0xFF0E121B)
+private val KaiyroObsidianElevated = Color(0xFF151B27)
+private val KaiyroObsidianContainer = Color(0xFF1C2434)
+private val KaiyroObsidianOutline = Color(0xFF2B354A)
+
+private val KaiyroAlabasterBg = Color(0xFFF3F5F9)
+private val KaiyroAlabasterSurface = Color(0xFFFFFFFF)
+private val KaiyroAlabasterElevated = Color(0xFFEAEFF7)
+private val KaiyroAlabasterOutline = Color(0xFFD2DAE8)
+
+private val KaiyroSapphire = Color(0xFF3B82F6)
+private val KaiyroCyan = Color(0xFF22D3EE)
+private val KaiyroEmerald = Color(0xFF10B981)
+private val KaiyroAmber = Color(0xFFF59E0B)
+private val KaiyroCrimson = Color(0xFFEF4444)
+private val KaiyroViolet = Color(0xFF8B5CF6)
+private val KaiyroRose = Color(0xFFF43F5E)
+
+private val KaiyroGlassTintDark = Color(0x381A2438)
+private val KaiyroGlassTintLight = Color(0x66FFFFFF)
+private val KaiyroGlassBorderDark = Color(0x4D9CC4FF)
+private val KaiyroGlassBorderLight = Color(0x88FFFFFF)
+
+private val KaiyroPrivacyGreen = Color(0xFF22C55E)
+private val KaiyroRootAmber = Color(0xFFF59E0B)
+
+private val KaiyroDisplayFont = FontFamily.SansSerif
+private val KaiyroBodyFont = FontFamily.SansSerif
+private val KaiyroMonoFont = FontFamily.Monospace
+
+enum class KaiyroAccent(val label: String, val primary: Color, val secondary: Color) {
+    SAPPHIRE("Sapphire", Color(0xFF3B82F6), Color(0xFF22D3EE)),
+    AMETHYST("Amethyst", Color(0xFF8B5CF6), Color(0xFFEC4899)),
+    EMERALD("Emerald", Color(0xFF10B981), Color(0xFF2DD4BF)),
+    AMBER("Titanium Gold", Color(0xFFF59E0B), Color(0xFFFB923C)),
+    CRIMSON("Crimson", Color(0xFFF43F5E), Color(0xFFFB7185))
+}
+
+data class KaiyroVisualTokens(
+    val isDark: Boolean = true,
+    val accent: KaiyroAccent = KaiyroAccent.SAPPHIRE,
+    val liquidGlassEnabled: Boolean = true,
+    val animationScale: Float = 1f,
+    val dpiScale: Float = 1f,
+    val elevatedSurface: Color = KaiyroObsidianElevated,
+    val glassTint: Color = KaiyroGlassTintDark,
+    val glassBorder: Color = KaiyroGlassBorderDark
+)
+
+private val LocalKaiyroTokens = staticCompositionLocalOf { KaiyroVisualTokens() }
+
+private val KaiyroShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp)
+)
+
+private fun buildKaiyroTypography(scale: Float): Typography = Typography(
+    displayLarge = TextStyle(fontFamily = KaiyroDisplayFont, fontWeight = FontWeight.Bold, fontSize = (46 * scale).sp, lineHeight = (52 * scale).sp, letterSpacing = (-1.2).sp),
+    displayMedium = TextStyle(fontFamily = KaiyroDisplayFont, fontWeight = FontWeight.SemiBold, fontSize = (32 * scale).sp, lineHeight = (38 * scale).sp, letterSpacing = (-0.6).sp),
+    headlineLarge = TextStyle(fontFamily = KaiyroDisplayFont, fontWeight = FontWeight.SemiBold, fontSize = (26 * scale).sp, lineHeight = (32 * scale).sp, letterSpacing = (-0.3).sp),
+    headlineMedium = TextStyle(fontFamily = KaiyroDisplayFont, fontWeight = FontWeight.SemiBold, fontSize = (20 * scale).sp, lineHeight = (26 * scale).sp),
+    titleLarge = TextStyle(fontFamily = KaiyroDisplayFont, fontWeight = FontWeight.SemiBold, fontSize = (18 * scale).sp, lineHeight = (24 * scale).sp),
+    titleMedium = TextStyle(fontFamily = KaiyroBodyFont, fontWeight = FontWeight.SemiBold, fontSize = (15 * scale).sp, lineHeight = (20 * scale).sp),
+    bodyLarge = TextStyle(fontFamily = KaiyroBodyFont, fontWeight = FontWeight.Normal, fontSize = (15 * scale).sp, lineHeight = (22 * scale).sp),
+    bodyMedium = TextStyle(fontFamily = KaiyroBodyFont, fontWeight = FontWeight.Normal, fontSize = (13 * scale).sp, lineHeight = (19 * scale).sp),
+    bodySmall = TextStyle(fontFamily = KaiyroBodyFont, fontWeight = FontWeight.Normal, fontSize = (11.5 * scale).sp, lineHeight = (16 * scale).sp),
+    labelLarge = TextStyle(fontFamily = KaiyroBodyFont, fontWeight = FontWeight.Medium, fontSize = (13 * scale).sp, lineHeight = (18 * scale).sp),
+    labelMedium = TextStyle(fontFamily = KaiyroBodyFont, fontWeight = FontWeight.Medium, fontSize = (11 * scale).sp, lineHeight = (15 * scale).sp, letterSpacing = 0.2.sp),
+    labelSmall = TextStyle(fontFamily = KaiyroMonoFont, fontWeight = FontWeight.Medium, fontSize = (10 * scale).sp, lineHeight = (13 * scale).sp)
+)
+
+@Composable
+private fun KaiyroTheme(
+    darkTheme: Boolean,
+    accent: KaiyroAccent,
+    fontScale: Float,
+    liquidGlassEnabled: Boolean,
+    animationScale: Float,
+    dpiScale: Float,
+    content: @Composable () -> Unit
+) {
+    val scheme = if (darkTheme) {
+        darkColorScheme(
+            primary = accent.primary,
+            onPrimary = Color.White,
+            primaryContainer = accent.primary.copy(alpha = 0.22f),
+            onPrimaryContainer = Color(0xFFEAF2FF),
+            secondary = accent.secondary,
+            onSecondary = Color(0xFF041016),
+            secondaryContainer = accent.secondary.copy(alpha = 0.18f),
+            onSecondaryContainer = Color(0xFFE0FAFF),
+            tertiary = KaiyroViolet,
+            background = KaiyroVoidBlack,
+            onBackground = Color(0xFFF1F5F9),
+            surface = KaiyroObsidianSurface,
+            onSurface = Color(0xFFF1F5F9),
+            surfaceVariant = KaiyroObsidianContainer,
+            onSurfaceVariant = Color(0xFF9FB0C8),
+            outline = KaiyroObsidianOutline,
+            outlineVariant = Color(0xFF1F283A),
+            error = KaiyroCrimson,
+            onError = Color.White
+        )
+    } else {
+        lightColorScheme(
+            primary = accent.primary,
+            onPrimary = Color.White,
+            primaryContainer = accent.primary.copy(alpha = 0.14f),
+            onPrimaryContainer = Color(0xFF0A2454),
+            secondary = accent.secondary,
+            onSecondary = Color(0xFF042028),
+            secondaryContainer = accent.secondary.copy(alpha = 0.16f),
+            onSecondaryContainer = Color(0xFF0A2E38),
+            tertiary = KaiyroViolet,
+            background = KaiyroAlabasterBg,
+            onBackground = Color(0xFF0F172A),
+            surface = KaiyroAlabasterSurface,
+            onSurface = Color(0xFF0F172A),
+            surfaceVariant = KaiyroAlabasterElevated,
+            onSurfaceVariant = Color(0xFF475569),
+            outline = KaiyroAlabasterOutline,
+            outlineVariant = Color(0xFFE2E8F0),
+            error = KaiyroCrimson,
+            onError = Color.White
+        )
+    }
+    val tokens = KaiyroVisualTokens(
+        isDark = darkTheme,
+        accent = accent,
+        liquidGlassEnabled = liquidGlassEnabled,
+        animationScale = animationScale,
+        dpiScale = dpiScale,
+        elevatedSurface = if (darkTheme) KaiyroObsidianElevated else KaiyroAlabasterElevated,
+        glassTint = if (darkTheme) KaiyroGlassTintDark else KaiyroGlassTintLight,
+        glassBorder = if (darkTheme) KaiyroGlassBorderDark else KaiyroGlassBorderLight
+    )
+    CompositionLocalProvider(LocalKaiyroTokens provides tokens) {
+        MaterialTheme(
+            colorScheme = scheme,
+            typography = buildKaiyroTypography(fontScale),
+            shapes = KaiyroShapes,
+            content = content
+        )
+    }
+}
+
+@Composable
+private fun Modifier.kaiyroLiquidGlass(
+    shape: Shape = RoundedCornerShape(24.dp),
+    tintColor: Color? = null,
+    highlightAlpha: Float = 0.34f,
+    borderWidth: Dp = 1.dp
+): Modifier {
+    val tokens = LocalKaiyroTokens.current
+    val baseTint = tintColor ?: tokens.glassTint
+    if (!tokens.liquidGlassEnabled) {
+        return this
+            .clip(shape)
+            .background(if (tokens.isDark) Color(0xFF1F2A3E) else Color(0xFFE7EEF8))
+            .border(borderWidth, tokens.glassBorder.copy(alpha = 0.4f), shape)
+    }
+    return this
+        .clip(shape)
+        .background(
+            Brush.linearGradient(
+                colors = listOf(
+                    baseTint.copy(alpha = (baseTint.alpha + 0.14f).coerceAtMost(0.9f)),
+                    baseTint,
+                    baseTint.copy(alpha = (baseTint.alpha - 0.06f).coerceAtLeast(0.18f))
+                ),
+                start = Offset(0f, 0f),
+                end = Offset(400f, 400f)
+            )
+        )
+        .border(
+            width = borderWidth,
+            brush = Brush.linearGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = highlightAlpha + 0.22f),
+                    tokens.glassBorder,
+                    Color.White.copy(alpha = 0.08f)
+                )
+            ),
+            shape = shape
+        )
+        .drawWithContent {
+            drawContent()
+            drawLine(
+                brush = Brush.horizontalGradient(
+                    colors = listOf(Color.Transparent, Color.White.copy(alpha = highlightAlpha), Color.Transparent)
+                ),
+                start = Offset(size.width * 0.14f, 1.5f),
+                end = Offset(size.width * 0.86f, 1.5f),
+                strokeWidth = 2f
+            )
+        }
+}
+
+@Composable
+private fun KaiyroProceduralWallpaper(wallpaperId: Int, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        when (wallpaperId) {
+            1 -> {
+                // Sculptural Obsidian Ridge (Lock Screen default)
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(Color(0xFF0A1429), Color(0xFF10203E), Color(0xFF060912))
+                    )
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Color(0x553B82F6), Color.Transparent),
+                        center = Offset(w * 0.72f, h * 0.28f),
+                        radius = w * 0.78f
+                    )
+                )
+                val ridge = Path().apply {
+                    moveTo(0f, h * 0.62f)
+                    lineTo(w * 0.38f, h * 0.44f)
+                    lineTo(w * 0.66f, h * 0.54f)
+                    lineTo(w, h * 0.40f)
+                    lineTo(w, h)
+                    lineTo(0f, h)
+                    close()
+                }
+                drawPath(
+                    path = ridge,
+                    brush = Brush.verticalGradient(listOf(Color(0xFF172034), Color(0xFF070A12)), startY = h * 0.4f, endY = h)
+                )
+                val rim = Path().apply {
+                    moveTo(0f, h * 0.62f)
+                    lineTo(w * 0.38f, h * 0.44f)
+                    lineTo(w * 0.66f, h * 0.54f)
+                    lineTo(w, h * 0.40f)
+                }
+                drawPath(
+                    path = rim,
+                    brush = Brush.horizontalGradient(listOf(KaiyroSapphire, KaiyroCyan, KaiyroAmber.copy(alpha = 0.8f))),
+                    style = Stroke(width = 3.5f)
+                )
+                val frontRidge = Path().apply {
+                    moveTo(0f, h * 0.78f)
+                    cubicTo(w * 0.32f, h * 0.66f, w * 0.68f, h * 0.84f, w, h * 0.68f)
+                    lineTo(w, h)
+                    lineTo(0f, h)
+                    close()
+                }
+                drawPath(frontRidge, color = Color(0xFF05070D))
+            }
+            2 -> {
+                // Light Alabaster Architectural Arches
+                drawRect(
+                    brush = Brush.verticalGradient(listOf(Color(0xFFF6F8FC), Color(0xFFE7EEF7), Color(0xFFDCE6F4)))
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(listOf(Color(0x66FFFFFF), Color.Transparent), center = Offset(w * 0.25f, h * 0.22f), radius = w * 0.8f)
+                )
+                val arch = Path().apply {
+                    moveTo(0f, h * 0.52f)
+                    cubicTo(w * 0.3f, h * 0.38f, w * 0.7f, h * 0.62f, w, h * 0.46f)
+                    lineTo(w, h)
+                    lineTo(0f, h)
+                    close()
+                }
+                drawPath(arch, brush = Brush.verticalGradient(listOf(Color(0xFFE0EAF8), Color(0xFFF1F5FA))))
+                drawCircle(color = Color(0x33F59E0B), radius = w * 0.42f, center = Offset(w * 0.85f, h * 0.16f))
+            }
+            else -> {
+                // Dark Frosted Silk Ribbons (Home default)
+                drawRect(
+                    brush = Brush.linearGradient(
+                        listOf(Color(0xFF070A12), Color(0xFF0D1628), Color(0xFF090D18)),
+                        start = Offset(0f, 0f),
+                        end = Offset(w, h)
+                    )
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(listOf(Color(0x443B82F6), Color.Transparent), center = Offset(w * 0.18f, h * 0.28f), radius = w * 0.72f)
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(listOf(Color(0x3322D3EE), Color.Transparent), center = Offset(w * 0.82f, h * 0.66f), radius = w * 0.68f)
+                )
+                val silk = Path().apply {
+                    moveTo(-20f, h * 0.48f)
+                    cubicTo(w * 0.28f, h * 0.32f, w * 0.64f, h * 0.64f, w + 20f, h * 0.42f)
+                    lineTo(w + 20f, h * 0.72f)
+                    cubicTo(w * 0.62f, h * 0.86f, w * 0.25f, h * 0.56f, -20f, h * 0.76f)
+                    close()
+                }
+                drawPath(
+                    path = silk,
+                    brush = Brush.linearGradient(listOf(Color(0x301E3A5F), Color(0x2822D3EE), Color(0x248B5CF6)))
+                )
+            }
+        }
+    }
+}
+
+// ================================================================================================
+// 2. DATA MODELS & IN-MEMORY OS STATE
+// ================================================================================================
+
+enum class KaiyroBootPhase { POWERED_OFF, BOOTING, SHUTTING_DOWN, RECOVERY, AOD, LOCK_SCREEN, HOME_DESKTOP }
+
+enum class KaiyroCoreApp(val pkg: String, val label: String) {
+    SETTINGS("com.kaiyro.settings", "Settings"),
+    FILES("com.kaiyro.files", "Files"),
+    BROWSER("com.kaiyro.browser", "Browser"),
+    TERMINAL("com.kaiyro.terminal", "Terminal"),
+    ROOT_MANAGER("com.kaiyro.magisk", "Superuser"),
+    CLOCK("com.kaiyro.clock", "Clock"),
+    CALCULATOR("com.kaiyro.calc", "Calculator"),
+    NOTES("com.kaiyro.notes", "Notes"),
+    GALLERY("com.kaiyro.gallery", "Gallery"),
+    CAMERA("com.kaiyro.camera", "Camera"),
+    APP_STORE("com.kaiyro.store", "Store")
+}
+
+enum class KaiyroShadeMode { COMBINED, SPLIT }
+enum class KaiyroNavMode { GESTURES, THREE_BUTTON }
+enum class KaiyroButtonOrder { BACK_HOME_RECENTS, RECENTS_HOME_BACK }
+enum class KaiyroIconShape(val label: String) { SQUIRCLE("Squircle"), CIRCLE("Circle"), ROUNDED("Rounded"), SHARP("Sharp") }
+enum class KaiyroPerfProfile(val label: String, val cpuGhz: String, val colorHex: Long) {
+    BATTERY_SAVER("Battery Saver", "1.4 GHz", 0xFF10B981),
+    BALANCED("Balanced", "2.6 GHz", 0xFF3B82F6),
+    GAMING("Gaming Turbo", "3.4 GHz", 0xFFF43F5E)
+}
+enum class KaiyroFocusMode(val label: String) { NONE("Off"), WORK("Work"), GAMING("Gaming"), SLEEP("Sleep") }
+enum class KaiyroAudioOutput(val label: String, val subtitle: String) {
+    SPEAKER("This Phone", "Stereo Dolby Atmos"),
+    BUDS_PRO("Kaiyro Buds Pro", "LDAC · 92% Battery"),
+    VIRTUAL_SINK("Virtual Audio Sink", "Loopback 48kHz"),
+    CAST_LIVING("Living Room TV", "Miracast Wireless")
+}
+enum class KaiyroSoundMode(val label: String) { SOUND("Sound"), VIBRATE("Vibrate"), MUTE("Mute") }
+enum class KaiyroBatteryStyle(val label: String) { INSIDE("Inside Icon"), OUTSIDE("Outside Icon"), MINIMAL("Percent Only") }
+enum class KaiyroClockStyle(val label: String) { DEPTH_BOLD("Depth Bold"), EDITORIAL("Editorial"), MINIMAL_MONO("Mono Tech") }
+enum class KaiyroOneHanded { NONE, LEFT, RIGHT }
+enum class KaiyroPillMode { IDLE, MEDIA, TIMER, STOPWATCH, SCREEN_RECORDING, DOWNLOAD, HOTSPOT, CHARGING }
+
+data class KaiyroAppItem(
+    val packageName: String,
+    val name: String,
+    val version: String,
+    val isSystem: Boolean,
+    val apkSizeMb: Float,
+    val dataSizeMb: Float,
+    val cacheSizeMb: Float,
+    val isLockedInRam: Boolean = false,
+    val isAppLocked: Boolean = false,
+    val pipAllowed: Boolean = true,
+    val permCamera: Boolean = false,
+    val permMic: Boolean = false,
+    val permLocation: Boolean = false,
+    val permStorage: Boolean = true,
+    val appVolume: Float = 1f
+)
+
+data class KaiyroFileItem(
+    val id: Int,
+    val parentPath: String,
+    val name: String,
+    val isDirectory: Boolean,
+    val sizeBytes: Long,
+    val content: String = ""
+)
+
+data class KaiyroNotification(
+    val id: Int,
+    val appName: String,
+    val packageName: String,
+    val title: String,
+    val body: String,
+    val isActive: Boolean = true,
+    val groupKey: String = "system"
+)
+
+data class KaiyroClipboardItem(val id: Int, val text: String, val isPinned: Boolean = false)
+data class KaiyroRoutine(val id: Int, val name: String, val triggerType: String, val triggerLabel: String, val actionType: String, val actionLabel: String, val enabled: Boolean = true)
+data class KaiyroRootModule(val id: String, val name: String, val version: String, val author: String, val description: String, val enabled: Boolean = false)
+data class KaiyroRootLog(val id: Int, val packageName: String, val appName: String, val action: String, val command: String)
+data class KaiyroNote(val id: Int, val title: String, val body: String, val isPinned: Boolean = false)
+data class KaiyroAlarm(val id: Int, val hour: Int, val minute: Int, val label: String, val days: String, val enabled: Boolean = true)
+data class KaiyroBrowserTab(val id: String, val url: String, val title: String, val isPrivate: Boolean = false)
+data class KaiyroFloatingWindow(val packageName: String, val title: String, val offsetX: Float = 24f, val offsetY: Float = 120f, val widthDp: Float = 300f, val heightDp: Float = 420f, val minimizedToBubble: Boolean = false)
+data class KaiyroBtDevice(val id: String, val name: String, val type: String, val batteryPct: Int, val connected: Boolean)
+data class KaiyroWifiNet(val ssid: String, val secured: Boolean, val band: String, val connected: Boolean)
+data class KaiyroRootPrompt(val packageName: String, val appName: String, val command: String, val onDecision: (String) -> Unit)
+data class KaiyroMediaTrack(val title: String = "Midnight Glass", val artist: String = "Kaiyro Symphony", val isPlaying: Boolean = false, val progress: Float = 0.34f, val durationSec: Int = 224)
+data class KaiyroDownload(val fileName: String, val progress: Float, val sizeMb: Float, val packageName: String, val version: String, val appName: String)
+data class KaiyroSysLog(val timestamp: String, val level: String, val tag: String, val message: String)
+
+data class KaiyroConfig(
+    val isDarkMode: Boolean = true,
+    val darkModeSchedule: Boolean = false,
+    val accent: KaiyroAccent = KaiyroAccent.SAPPHIRE,
+    val brightness: Float = 0.80f,
+    val autoBrightness: Boolean = true,
+    val extraDim: Boolean = false,
+    val eyeComfortEnabled: Boolean = false,
+    val eyeComfortWarmth: Float = 0.4f,
+    val readingGrayscale: Boolean = false,
+    val refreshRateHz: Int = 120,
+    val fontScale: Float = 1.0f,
+    val screenTimeoutSec: Int = 60,
+    val edgeLightingEnabled: Boolean = true,
+    val aodEnabled: Boolean = true,
+    val liquidGlassEnabled: Boolean = true,
+    val wallpaperHomeId: Int = 0,
+    val wallpaperLockId: Int = 1,
+    val lockClockStyle: KaiyroClockStyle = KaiyroClockStyle.DEPTH_BOLD,
+    val lockClockColorHex: Long = 0xFFFFFFFFL,
+    val iconShape: KaiyroIconShape = KaiyroIconShape.SQUIRCLE,
+    val homeGridCols: Int = 4,
+    val showSeconds: Boolean = false,
+    val showNetworkSpeed: Boolean = true,
+    val showVolteIcon: Boolean = true,
+    val showVpnIcon: Boolean = false,
+    val showNfcIcon: Boolean = true,
+    val batteryIconStyle: KaiyroBatteryStyle = KaiyroBatteryStyle.INSIDE,
+    val privacyMicActive: Boolean = false,
+    val privacyCamActive: Boolean = false,
+    val shadeMode: KaiyroShadeMode = KaiyroShadeMode.SPLIT,
+    val wifiEnabled: Boolean = true,
+    val bluetoothEnabled: Boolean = true,
+    val mobileDataEnabled: Boolean = true,
+    val airplaneMode: Boolean = false,
+    val hotspotEnabled: Boolean = false,
+    val hotspotConnectedCount: Int = 2,
+    val gpsEnabled: Boolean = true,
+    val nfcEnabled: Boolean = true,
+    val quickShareEnabled: Boolean = false,
+    val autoRotateEnabled: Boolean = false,
+    val smartViewEnabled: Boolean = false,
+    val liveCaptionEnabled: Boolean = false,
+    val dndEnabled: Boolean = false,
+    val focusMode: KaiyroFocusMode = KaiyroFocusMode.NONE,
+    val flashlightLevel: Int = 0,
+    val performanceProfile: KaiyroPerfProfile = KaiyroPerfProfile.BALANCED,
+    val oneHandedSide: KaiyroOneHanded = KaiyroOneHanded.NONE,
+    val soundMode: KaiyroSoundMode = KaiyroSoundMode.SOUND,
+    val audioOutput: KaiyroAudioOutput = KaiyroAudioOutput.SPEAKER,
+    val volMedia: Float = 0.72f,
+    val volRing: Float = 0.65f,
+    val volNotification: Float = 0.58f,
+    val volSystem: Float = 0.45f,
+    val volAiVoice: Float = 0.80f,
+    val navMode: KaiyroNavMode = KaiyroNavMode.GESTURES,
+    val buttonOrder: KaiyroButtonOrder = KaiyroButtonOrder.BACK_HOME_RECENTS,
+    val lockdownMode: Boolean = false,
+    val pinCode: String = "2580",
+    val smartSidebarEnabled: Boolean = true,
+    val rootEnabled: Boolean = true,
+    val rootMountedInRecovery: Boolean = true,
+    val spoofBrand: String = "Kaiyro",
+    val spoofModel: String = "Kaiyro X1 Pro",
+    val spoofAndroidVersion: String = "16 (Virtual Core)",
+    val spoofRamGb: Int = 16,
+    val spoofImei: String = "359482018472619",
+    val spoofAndroidId: String = "a7c9e2104b88f31d",
+    val devOptionsUnlocked: Boolean = false,
+    val buildTapCount: Int = 0,
+    val animationScale: Float = 1.0f,
+    val showTaps: Boolean = false,
+    val showFpsHud: Boolean = false,
+    val showLayoutBounds: Boolean = false,
+    val dpiScale: Float = 1.0f,
+    val mockLocationEnabled: Boolean = false,
+    val batteryPct: Int = 84,
+    val isCharging: Boolean = false,
+    val chargingWatts: Int = 67
+)
+
+class KaiyroOsState(private val scope: CoroutineScope) {
+    private var nextId = 100
+
+    var config by mutableStateOf(KaiyroConfig())
+    var bootPhase by mutableStateOf(KaiyroBootPhase.BOOTING)
+    var bootProgress by mutableFloatStateOf(0f)
+    var bootStatusText by mutableStateOf("Initializing Virtual Kernel 6.6...")
+
+    // Live lists
+    val apps = mutableStateListOf(
+        KaiyroAppItem(KaiyroCoreApp.SETTINGS.pkg, "Settings", "16.2.4", true, 48.2f, 12.4f, 4.1f),
+        KaiyroAppItem(KaiyroCoreApp.FILES.pkg, "Files", "5.8.0", true, 24.6f, 8.2f, 2.5f),
+        KaiyroAppItem(KaiyroCoreApp.BROWSER.pkg, "Browser", "128.0.1", true, 118.4f, 64.5f, 38.2f, permLocation = true),
+        KaiyroAppItem(KaiyroCoreApp.TERMINAL.pkg, "Terminal", "2.9.1", true, 14.2f, 3.8f, 1.2f),
+        KaiyroAppItem(KaiyroCoreApp.ROOT_MANAGER.pkg, "Superuser", "28.1-K", true, 16.5f, 2.1f, 0.8f),
+        KaiyroAppItem(KaiyroCoreApp.CLOCK.pkg, "Clock", "9.1.0", true, 19.8f, 1.6f, 0.9f),
+        KaiyroAppItem(KaiyroCoreApp.CALCULATOR.pkg, "Calculator", "8.4.2", true, 9.4f, 0.8f, 0.4f),
+        KaiyroAppItem(KaiyroCoreApp.NOTES.pkg, "Notes", "4.3.7", true, 28.0f, 6.4f, 1.9f),
+        KaiyroAppItem(KaiyroCoreApp.GALLERY.pkg, "Gallery", "7.6.2", true, 52.3f, 21.0f, 12.8f),
+        KaiyroAppItem(KaiyroCoreApp.CAMERA.pkg, "Camera", "6.2.0", true, 68.5f, 4.2f, 5.6f, permCamera = true, permMic = true),
+        KaiyroAppItem(KaiyroCoreApp.APP_STORE.pkg, "Store", "3.5.9", true, 34.1f, 14.2f, 9.4f)
+    )
+
+    val files = mutableStateListOf(
+        KaiyroFileItem(1, "/virtual", "sdcard", true, 0L),
+        KaiyroFileItem(2, "/virtual", "data", true, 0L),
+        KaiyroFileItem(3, "/virtual", "system", true, 0L),
+        KaiyroFileItem(4, "/virtual/sdcard", "Download", true, 0L),
+        KaiyroFileItem(5, "/virtual/sdcard", "Documents", true, 0L),
+        KaiyroFileItem(6, "/virtual/sdcard", "DCIM", true, 0L),
+        KaiyroFileItem(7, "/virtual/sdcard/Download", "NovaBench_v4.2.apk", false, 18_420_000L, "pkg=com.sandbox.novabench|name=NovaBench|version=4.2.0|size=18.4"),
+        KaiyroFileItem(8, "/virtual/sdcard/Download", "KaiyroOS_Changelog.txt", false, 1240L, "KaiyroOS 16 Standalone Virtual Container\n- Selective Liquid Glass controls\n- Magisk-style Systemless Root\n- Floating Windows & Split Screen"),
+        KaiyroFileItem(9, "/virtual/sdcard/Documents", "sandbox_policy.md", false, 640L, "# Virtual Sandbox\nAll APKs remain isolated inside /virtual/data/app."),
+        KaiyroFileItem(10, "/virtual/data", "app", true, 0L),
+        KaiyroFileItem(11, "/virtual/data/app", "com.kaiyro.settings", true, 50_540_000L),
+        KaiyroFileItem(12, "/virtual/system", "etc", true, 0L),
+        KaiyroFileItem(13, "/virtual/system", "bin", true, 0L),
+        KaiyroFileItem(14, "/virtual/system", "build.prop", false, 2048L, "ro.product.brand=Kaiyro\nro.product.model=Kaiyro X1 Pro\nro.build.version.release=16\nro.kaiyro.root=systemless"),
+        KaiyroFileItem(15, "/virtual/system/etc", "hosts", false, 640L, "127.0.0.1 localhost\n0.0.0.0 ads.virtual-tracker.invalid"),
+        KaiyroFileItem(16, "/virtual/system/bin", "su", false, 164_000L, "#!/system/bin/sh\n# KaiyroOS Systemless Superuser v28.1-K")
+    )
+
+    val notifications = mutableStateListOf(
+        KaiyroNotification(1, "System Core", KaiyroCoreApp.SETTINGS.pkg, "KaiyroOS 16 Sandbox Active", "Isolated filesystem mounted at /virtual. 120Hz engine active.", true, "system"),
+        KaiyroNotification(2, "Superuser", KaiyroCoreApp.ROOT_MANAGER.pkg, "Systemless Root Ready", "Magisk-compatible daemon v28.1-K ready for su requests.", true, "security"),
+        KaiyroNotification(3, "Browser", KaiyroCoreApp.BROWSER.pkg, "Download Complete", "NovaBench_v4.2.apk saved in /virtual/sdcard/Download.", true, "downloads"),
+        KaiyroNotification(4, "Messages", "com.kaiyro.messages", "Maya Lin", "Try holding the bottom pill to run an OS command!", true, "messages")
+    )
+
+    val clipboard = mutableStateListOf(
+        KaiyroClipboardItem(1, "su -c 'cat /virtual/system/build.prop'", true),
+        KaiyroClipboardItem(2, "/virtual/sdcard/Download/NovaBench_v4.2.apk", false)
+    )
+
+    val routines = mutableStateListOf(
+        KaiyroRoutine(1, "Low Battery Shield", "BATTERY_LOW", "Battery drops below 20%", "BATTERY_SAVER", "Switch to Battery Saver", true),
+        KaiyroRoutine(2, "Gaming Unleashed", "GAMING_MODE", "Focus Mode = Gaming", "PERFORMANCE_GAMING", "Enable Gaming Turbo & DND", true),
+        KaiyroRoutine(3, "Desk Charging AOD", "CHARGING", "Charger connected", "AOD_ON", "Enable Always-On Display", false)
+    )
+
+    val rootModules = mutableStateListOf(
+        KaiyroRootModule("mod_120hz", "Force 120Hz Animation Engine", "v2.4", "KaiyroLab", "Locks virtual compositor frame pacing to 120Hz.", true),
+        KaiyroRootModule("mod_adblock", "Systemwide Ad-Blocker Hosts", "v5.1", "VirtualHosts", "Blocks tracker domains via /virtual/system/etc/hosts.", true),
+        KaiyroRootModule("mod_spoofer", "Advanced Device Spoofer", "v3.2", "StealthProps", "Overrides build.prop model, IMEI, and Android ID.", true)
+    )
+
+    val rootLogs = mutableStateListOf(
+        KaiyroRootLog(1, KaiyroCoreApp.TERMINAL.pkg, "Terminal", "GRANTED", "su -c id"),
+        KaiyroRootLog(2, KaiyroCoreApp.FILES.pkg, "Files", "ONCE", "mount -o ro /virtual/system")
+    )
+
+    val notes = mutableStateListOf(
+        KaiyroNote(1, "KaiyroOS Power Tips", "• Hold bottom gesture pill for Assistant\n• Tap Build Number 7x for Dev Options\n• Run 'neofetch' or 'su' in Terminal", true),
+        KaiyroNote(2, "Sandbox Paths", "Downloads: /virtual/sdcard/Download\nSystem (Root): /virtual/system", false)
+    )
+
+    val alarms = mutableStateListOf(
+        KaiyroAlarm(1, 7, 0, "Morning Focus", "Mon–Fri", true),
+        KaiyroAlarm(2, 8, 30, "Weekend Rest", "Sat, Sun", false)
+    )
+
+    val systemLogs = mutableStateListOf(
+        KaiyroSysLog("00:00.012", "INFO", "KERNEL", "Kaiyro Virtual Core 6.6.48-gki boot start"),
+        KaiyroSysLog("00:00.194", "INFO", "SANDBOX", "Mounted /virtual/sdcard (isolated)"),
+        KaiyroSysLog("00:00.402", "INFO", "MAGISK", "Systemless daemon v28.1-K socket ready"),
+        KaiyroSysLog("00:00.818", "INFO", "DISPLAY", "Compositor initialized at 120Hz")
+    )
+
+    val browserTabs = mutableStateListOf(
+        KaiyroBrowserTab("tab_home", "kaiyro://start", "Kaiyro Start"),
+        KaiyroBrowserTab("tab_apks", "kaiyro://apkhub", "Sandbox APK Hub")
+    )
+    var activeBrowserTabId by mutableStateOf("tab_home")
+
+    val wifiNetworks = mutableStateListOf(
+        KaiyroWifiNet("Kaiyro_Fiber_6E", true, "6 GHz", true),
+        KaiyroWifiNet("Studio_Mesh_5G", true, "5 GHz", false),
+        KaiyroWifiNet("Guest_Sandbox", false, "2.4 GHz", false)
+    )
+    val btDevices = mutableStateListOf(
+        KaiyroBtDevice("bt_1", "Kaiyro Buds Pro", "Audio", 92, true),
+        KaiyroBtDevice("bt_2", "Kaiyro Watch Ultra", "Wearable", 68, true),
+        KaiyroBtDevice("bt_3", "MX Keyboards Virtual", "Input", 45, false)
+    )
+    var isBtScanning by mutableStateOf(false)
+
+    // Overlays & multitasking
+    var powerMenuVisible by mutableStateOf(false)
+    var emergencyVisible by mutableStateOf(false)
+    var shadeOpen by mutableStateOf(false)
+    var ccOpen by mutableStateOf(false)
+    var volumeVisible by mutableStateOf(false)
+    var volumeExpanded by mutableStateOf(false)
+    var recentsVisible by mutableStateOf(false)
+    var sidebarOpen by mutableStateOf(false)
+    var pillExpanded by mutableStateOf(false)
+    var flashlightSliderOpen by mutableStateOf(false)
+    var recorderDialogOpen by mutableStateOf(false)
+    var screenshotOverlayOpen by mutableStateOf(false)
+    var aiOverlayVisible by mutableStateOf(false)
+    var circleSearchActive by mutableStateOf(false)
+    var aiReplyText by mutableStateOf<String?>(null)
+    val aiExecutedBadges = mutableStateListOf<String>()
+
+    var activeAppPkg by mutableStateOf<String?>(null)
+    var splitSecondaryPkg by mutableStateOf<String?>(null)
+    val recentApps = mutableStateListOf<String>()
+    val floatingWindows = mutableStateListOf<KaiyroFloatingWindow>()
+    var appInfoPkg by mutableStateOf<String?>(null)
+    var settingsDeepRoute by mutableStateOf<String?>(null)
+
+    var pendingApkInstall by mutableStateOf<KaiyroFileItem?>(null)
+    var pendingRootPrompt by mutableStateOf<KaiyroRootPrompt?>(null)
+    var downloadProgress by mutableStateOf<KaiyroDownload?>(null)
+    var mediaTrack by mutableStateOf(KaiyroMediaTrack())
+
+    // Timers / Telemetry
+    var isRecording by mutableStateOf(false)
+    var recordingSeconds by mutableIntStateOf(0)
+    var recordInternalAudio by mutableStateOf(true)
+    var recordMic by mutableStateOf(false)
+    var recordShowTouches by mutableStateOf(true)
+
+    var timerRemainingSec by mutableIntStateOf(0)
+    var timerRunning by mutableStateOf(false)
+    var stopwatchSec by mutableIntStateOf(0)
+    var stopwatchRunning by mutableStateOf(false)
+
+    var timeStr by mutableStateOf("12:00")
+    var timeSecStr by mutableStateOf("12:00:00")
+    var dateStr by mutableStateOf("Fri, Dec 25")
+    var networkSpeedText by mutableStateOf("128 KB/s")
+    var currentFps by mutableIntStateOf(120)
+    var usedRamGb by mutableFloatStateOf(6.4f)
+    var capturedPhotosCount by mutableIntStateOf(3)
+    var edgeLightingPulse by mutableLongStateOf(0L)
+    var toastMessage by mutableStateOf<String?>(null)
+    var pinError by mutableStateOf(false)
+
+    val pillMode: KaiyroPillMode
+        get() = when {
+            downloadProgress != null -> KaiyroPillMode.DOWNLOAD
+            isRecording -> KaiyroPillMode.SCREEN_RECORDING
+            timerRunning -> KaiyroPillMode.TIMER
+            stopwatchRunning -> KaiyroPillMode.STOPWATCH
+            config.isCharging -> KaiyroPillMode.CHARGING
+            mediaTrack.isPlaying -> KaiyroPillMode.MEDIA
+            config.hotspotEnabled -> KaiyroPillMode.HOTSPOT
+            else -> KaiyroPillMode.IDLE
+        }
+
+    fun updateConfig(transform: KaiyroConfig.() -> KaiyroConfig) {
+        config = config.transform()
+        routines.filter { it.enabled }.forEach { rule ->
+            val hit = when (rule.triggerType) {
+                "BATTERY_LOW" -> config.batteryPct < 20 && config.performanceProfile != KaiyroPerfProfile.BATTERY_SAVER
+                "CHARGING" -> config.isCharging && !config.aodEnabled
+                "GAMING_MODE" -> config.focusMode == KaiyroFocusMode.GAMING && config.performanceProfile != KaiyroPerfProfile.GAMING
+                else -> false
+            }
+            if (hit) {
+                when (rule.actionType) {
+                    "BATTERY_SAVER" -> config = config.copy(performanceProfile = KaiyroPerfProfile.BATTERY_SAVER)
+                    "AOD_ON" -> config = config.copy(aodEnabled = true)
+                    "PERFORMANCE_GAMING" -> config = config.copy(performanceProfile = KaiyroPerfProfile.GAMING, dndEnabled = true)
+                }
+                showToast("Routine triggered: ${rule.name}")
+            }
+        }
+    }
+
+    fun showToast(msg: String) {
+        toastMessage = msg
+        scope.launch {
+            delay(2200L)
+            if (toastMessage == msg) toastMessage = null
+        }
+    }
+
+    fun logSystem(level: String, tag: String, message: String) {
+        val ts = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+        systemLogs.add(0, KaiyroSysLog(ts, level, tag, message))
+        if (systemLogs.size > 60) systemLogs.removeAt(systemLogs.lastIndex)
+    }
+
+    fun runBootSequence(target: KaiyroBootPhase = KaiyroBootPhase.LOCK_SCREEN) {
+        scope.launch {
+            bootPhase = KaiyroBootPhase.BOOTING
+            bootProgress = 0.1f; bootStatusText = "Verifying sandbox integrity..."; delay(380L)
+            bootProgress = 0.4f; bootStatusText = "Mounting /virtual/sdcard & /virtual/data..."; delay(380L)
+            bootProgress = 0.72f; bootStatusText = if (config.rootEnabled) "Starting Superuser v28.1-K..." else "Starting unrooted runtime..."; delay(380L)
+            bootProgress = 0.96f; bootStatusText = "Launching KaiyroOS Compositor..."; delay(300L)
+            bootProgress = 1f; bootPhase = target
+            logSystem("INFO", "BOOT", "Boot completed -> $target")
+        }
+    }
+
+    fun powerOff() {
+        closeAllOverlays()
+        scope.launch { bootPhase = KaiyroBootPhase.SHUTTING_DOWN; delay(950L); bootPhase = KaiyroBootPhase.POWERED_OFF }
+    }
+
+    fun restartOs() {
+        closeAllOverlays()
+        scope.launch { bootPhase = KaiyroBootPhase.SHUTTING_DOWN; delay(700L); runBootSequence(KaiyroBootPhase.LOCK_SCREEN) }
+    }
+
+    fun rebootToRecovery() {
+        closeAllOverlays()
+        scope.launch { bootPhase = KaiyroBootPhase.SHUTTING_DOWN; delay(600L); bootPhase = KaiyroBootPhase.RECOVERY }
+    }
+
+    fun closeAllOverlays() {
+        shadeOpen = false; ccOpen = false; volumeVisible = false; volumeExpanded = false
+        recentsVisible = false; sidebarOpen = false; pillExpanded = false; powerMenuVisible = false
+        aiOverlayVisible = false; circleSearchActive = false; flashlightSliderOpen = false
+        screenshotOverlayOpen = false; recorderDialogOpen = false
+    }
+
+    fun launchApp(pkg: String, deepRoute: String? = null) {
+        closeAllOverlays()
+        if (pkg == KaiyroCoreApp.SETTINGS.pkg) settingsDeepRoute = deepRoute
+        activeAppPkg = pkg
+        recentApps.remove(pkg); recentApps.add(0, pkg)
+        if (recentApps.size > 8) recentApps.removeAt(recentApps.lastIndex)
+        config = config.copy(privacyCamActive = pkg == KaiyroCoreApp.CAMERA.pkg)
+    }
+
+    fun goHome() {
+        closeAllOverlays(); activeAppPkg = null; splitSecondaryPkg = null; appInfoPkg = null
+        config = config.copy(privacyCamActive = false)
+    }
+
+    fun openSplit(pkg: String) {
+        closeAllOverlays()
+        if (activeAppPkg == null) activeAppPkg = KaiyroCoreApp.NOTES.pkg
+        splitSecondaryPkg = if (activeAppPkg != pkg) pkg else KaiyroCoreApp.CALCULATOR.pkg
+        recentApps.remove(pkg); recentApps.add(0, pkg)
+    }
+
+    fun openFloat(pkg: String) {
+        closeAllOverlays()
+        val name = apps.firstOrNull { it.packageName == pkg }?.name ?: pkg.substringAfterLast('.')
+        val existingIdx = floatingWindows.indexOfFirst { it.packageName == pkg }
+        if (existingIdx >= 0) {
+            floatingWindows[existingIdx] = floatingWindows[existingIdx].copy(minimizedToBubble = false)
+            return
+        }
+        val off = floatingWindows.size * 22f
+        floatingWindows.add(KaiyroFloatingWindow(pkg, name, 24f + off, 120f + off))
+    }
+
+    fun postNotification(appName: String, pkg: String, title: String, body: String, group: String = "system") {
+        notifications.add(0, KaiyroNotification(nextId++, appName, pkg, title, body, true, group))
+        if (config.edgeLightingEnabled && !config.dndEnabled) edgeLightingPulse = System.currentTimeMillis()
+    }
+
+    fun cleanRam() {
+        val next = (usedRamGb - Random.nextDouble(1.0, 2.1).toFloat()).coerceAtLeast(3.2f)
+        usedRamGb = String.format(Locale.US, "%.1f", next).toFloat()
+        showToast("Boosted RAM: $usedRamGb GB / ${config.spoofRamGb} GB")
+    }
+
+    fun downloadApk(appName: String, pkg: String, version: String, sizeMb: Float) {
+        if (downloadProgress != null) { showToast("Download already in progress"); return }
+        val fileName = "${appName.replace(" ", "_")}_v$version.apk"
+        scope.launch {
+            var p = 0f
+            while (p < 1f) {
+                downloadProgress = KaiyroDownload(fileName, p, sizeMb, pkg, version, appName)
+                delay(200L)
+                p = (p + 0.16f).coerceAtMost(1f)
+            }
+            downloadProgress = null
+            val item = KaiyroFileItem(nextId++, "/virtual/sdcard/Download", fileName, false, (sizeMb * 1_024_000L).toLong(), "pkg=$pkg|name=$appName|version=$version|size=$sizeMb")
+            files.add(item)
+            postNotification("Browser", KaiyroCoreApp.BROWSER.pkg, "APK Downloaded", "$fileName saved to /virtual/sdcard/Download", "downloads")
+            pendingApkInstall = item
+        }
+    }
+
+    fun confirmInstallApk(file: KaiyroFileItem) {
+        pendingApkInstall = null
+        val meta = file.content.split("|").mapNotNull {
+            val parts = it.split("=", limit = 2)
+            if (parts.size == 2) parts[0] to parts[1] else null
+        }.toMap()
+        val pkg = meta["pkg"] ?: "com.sandbox.${file.name.substringBefore(".").lowercase()}"
+        val name = meta["name"] ?: file.name.substringBefore("_").substringBefore(".")
+        val ver = meta["version"] ?: "1.0.0"
+        val size = meta["size"]?.toFloatOrNull() ?: 12f
+        val idx = apps.indexOfFirst { it.packageName == pkg }
+        val entity = KaiyroAppItem(pkg, name, ver, false, size, 2.4f, 0.5f)
+        if (idx >= 0) apps[idx] = entity else apps.add(entity)
+        files.add(KaiyroFileItem(nextId++, "/virtual/data/app", pkg, true, (size * 1_024_000L).toLong()))
+        showToast("Installed $name in virtual sandbox")
+    }
+
+    fun requestRoot(pkg: String, appName: String, cmd: String, onDecision: (String) -> Unit) {
+        if (!config.rootEnabled) {
+            rootLogs.add(0, KaiyroRootLog(nextId++, pkg, appName, "DENIED", "$cmd (root disabled)"))
+            onDecision("DENIED")
+            return
+        }
+        pendingRootPrompt = KaiyroRootPrompt(pkg, appName, cmd) { dec ->
+            pendingRootPrompt = null
+            rootLogs.add(0, KaiyroRootLog(nextId++, pkg, appName, dec, cmd))
+            logSystem("INFO", "MAGISK", "$appName su '$cmd' -> $dec")
+            onDecision(dec)
+        }
+    }
+
+    fun runLocalAiCommand(raw: String) {
+        val q = raw.lowercase().trim()
+        if (q.isEmpty()) return
+        aiExecutedBadges.clear()
+        val replies = mutableListOf<String>()
+        if ("dark" in q && "off" in q || "light" in q) {
+            updateConfig { copy(isDarkMode = false) }; aiExecutedBadges.add("Dark Mode OFF"); replies.add("Switched to Light Mode.")
+        } else if ("dark" in q) {
+            updateConfig { copy(isDarkMode = true) }; aiExecutedBadges.add("Dark Mode ON"); replies.add("Enabled Dark Mode.")
+        }
+        if ("gaming" in q) {
+            updateConfig { copy(performanceProfile = KaiyroPerfProfile.GAMING, focusMode = KaiyroFocusMode.GAMING) }
+            aiExecutedBadges.add("Gaming Turbo"); replies.add("Activated Gaming Turbo.")
+        }
+        if ("ram" in q || "clean" in q || "boost" in q) {
+            cleanRam(); aiExecutedBadges.add("RAM Boosted"); replies.add("Cleared background virtual RAM.")
+        }
+        if ("flash" in q) {
+            val lvl = Regex("[0-5]").find(q)?.value?.toIntOrNull() ?: 5
+            updateConfig { copy(flashlightLevel = lvl) }
+            aiExecutedBadges.add("Flash L$lvl"); replies.add("Set flashlight intensity to level $lvl/5.")
+        }
+        if ("timer" in q) {
+            val num = Regex("\\d+").find(q)?.value?.toIntOrNull() ?: 60
+            val sec = if ("min" in q) num * 60 else num
+            timerRemainingSec = sec; timerRunning = true
+            aiExecutedBadges.add("Timer ${sec}s"); replies.add("Started ${sec}s countdown timer.")
+        }
+        if ("screenshot" in q || "capture" in q) {
+            triggerScreenshot(false); aiExecutedBadges.add("Screenshot"); replies.add("Captured virtual screen.")
+        }
+        if ("root" in q) {
+            val en = "off" !in q && "disable" !in q
+            updateConfig { copy(rootEnabled = en) }; aiExecutedBadges.add("Root ${if (en) "ON" else "OFF"}")
+            replies.add("Virtual Root set to ${if (en) "enabled" else "disabled"}.")
+        }
+        if ("open" in q) {
+            apps.firstOrNull { it.name.lowercase() in q }?.let {
+                launchApp(it.packageName); aiExecutedBadges.add("Opened ${it.name}"); replies.add("Launched ${it.name}.")
+            }
+        }
+        val activeName = activeAppPkg?.let { p -> apps.firstOrNull { it.packageName == p }?.name ?: p } ?: "Home Desktop"
+        aiReplyText = if (replies.isNotEmpty()) replies.joinToString(" ")
+        else "Active screen: $activeName · Battery ${config.batteryPct}% · RAM $usedRamGb/${config.spoofRamGb}GB · Root ${if (config.rootEnabled) "ON" else "OFF"}."
+    }
+
+    fun triggerScreenshot(partial: Boolean) {
+        ccOpen = false; sidebarOpen = false; screenshotOverlayOpen = true
+        if (!partial) {
+            scope.launch {
+                delay(750L)
+                screenshotOverlayOpen = false
+                postNotification("Screenshot", KaiyroCoreApp.GALLERY.pkg, "Capture Saved", "Saved to /virtual/sdcard/Pictures", "media")
+                showToast("Screenshot captured")
+            }
+        }
+    }
+
+    fun toggleScreenRecording() {
+        if (isRecording) {
+            isRecording = false
+            val secs = recordingSeconds
+            recordingSeconds = 0
+            config = config.copy(privacyMicActive = false)
+            postNotification("Screen Recorder", KaiyroCoreApp.SETTINGS.pkg, "Recording Saved", "Saved ${secs}s clip to /virtual/sdcard/DCIM", "media")
+            showToast("Recording saved (${secs}s)")
+        } else {
+            recorderDialogOpen = false; ccOpen = false; recordingSeconds = 0; isRecording = true
+            if (recordMic) config = config.copy(privacyMicActive = true)
+            showToast("Screen recording started")
+        }
+    }
+
+    fun tapBuildNumber() {
+        if (config.devOptionsUnlocked) { showToast("Developer Options already unlocked"); return }
+        val next = config.buildTapCount + 1
+        if (next >= 7) {
+            config = config.copy(devOptionsUnlocked = true, buildTapCount = 7)
+            showToast("Developer Options unlocked!")
+        } else {
+            config = config.copy(buildTapCount = next)
+            showToast("${7 - next} more taps to unlock Developer Options")
+        }
+    }
+
+    fun tickOneSecond() {
+        val now = Date()
+        timeStr = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
+        timeSecStr = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(now)
+        dateStr = SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(now)
+        networkSpeedText = when {
+            config.airplaneMode || (!config.wifiEnabled && !config.mobileDataEnabled) -> "0 B/s"
+            downloadProgress != null -> String.format(Locale.US, "%.1f MB/s", Random.nextDouble(12.4, 48.2))
+            config.wifiEnabled -> "${Random.nextInt(42, 860)} KB/s"
+            else -> "${Random.nextInt(12, 240)} KB/s"
+        }
+        val targetHz = if (config.performanceProfile == KaiyroPerfProfile.BATTERY_SAVER) minOf(60, config.refreshRateHz) else if (config.performanceProfile == KaiyroPerfProfile.GAMING) 120 else config.refreshRateHz
+        currentFps = (targetHz - Random.nextInt(0, 3)).coerceAtLeast(30)
+        if (mediaTrack.isPlaying) {
+            val next = mediaTrack.progress + (1f / mediaTrack.durationSec)
+            mediaTrack = mediaTrack.copy(progress = if (next >= 1f) 0f else next)
+        }
+        if (isRecording) recordingSeconds += 1
+        if (timerRunning && timerRemainingSec > 0) {
+            timerRemainingSec -= 1
+            if (timerRemainingSec == 0) {
+                timerRunning = false
+                postNotification("Clock", KaiyroCoreApp.CLOCK.pkg, "Timer Finished", "Countdown complete.", "alarms")
+            }
+        }
+        if (stopwatchRunning) stopwatchSec += 1
+    }
+
+    fun copyClipboard(text: String) {
+        if (text.isNotBlank()) {
+            clipboard.add(0, KaiyroClipboardItem(nextId++, text.trim()))
+            showToast("Copied to clipboard")
+        }
+    }
+
+    fun nextId(): Int = nextId++
+}
+
+private fun formatMmSs(totalSec: Int): String = "%02d:%02d".format(totalSec / 60, totalSec % 60)
+
+// ================================================================================================
+// 3. ROOT COMPOSABLE HOST (AetherOsRootHost equivalent)
+// ================================================================================================
+
+@Composable
+fun KaiyroOsRootHost() {
+    val scope = rememberCoroutineScope()
+    val state = remember { KaiyroOsState(scope) }
+
+    LaunchedEffect(Unit) {
+        state.runBootSequence(KaiyroBootPhase.LOCK_SCREEN)
+    }
+    LaunchedEffect(Unit) {
+        while (true) {
+            state.tickOneSecond()
+            delay(1000L)
+        }
+    }
+
+    val cfg = state.config
+    BackHandler(enabled = state.bootPhase == KaiyroBootPhase.HOME_DESKTOP) {
+        when {
+            state.aiOverlayVisible -> state.aiOverlayVisible = false
+            state.powerMenuVisible -> state.powerMenuVisible = false
+            state.ccOpen -> state.ccOpen = false
+            state.shadeOpen -> state.shadeOpen = false
+            state.recentsVisible -> state.recentsVisible = false
+            state.sidebarOpen -> state.sidebarOpen = false
+            state.volumeVisible -> state.volumeVisible = false
+            state.appInfoPkg != null -> state.appInfoPkg = null
+            state.splitSecondaryPkg != null -> state.splitSecondaryPkg = null
+            state.activeAppPkg != null -> state.goHome()
+        }
+    }
+
+    val animDuration = (280 * cfg.animationScale).toInt().coerceAtLeast(100)
+
+    KaiyroTheme(
+        darkTheme = cfg.isDarkMode,
+        accent = cfg.accent,
+        fontScale = cfg.fontScale,
+        liquidGlassEnabled = cfg.liquidGlassEnabled,
+        animationScale = cfg.animationScale,
+        dpiScale = cfg.dpiScale
+    ) {
+        KaiyroShowTapsTracker(enabled = cfg.showTaps) {
+            val isOneHanded = cfg.oneHandedSide != KaiyroOneHanded.NONE && state.bootPhase == KaiyroBootPhase.HOME_DESKTOP
+            val origin = when (cfg.oneHandedSide) {
+                KaiyroOneHanded.LEFT -> TransformOrigin(0.05f, 0.96f)
+                KaiyroOneHanded.RIGHT -> TransformOrigin(0.95f, 0.96f)
+                KaiyroOneHanded.NONE -> TransformOrigin.Center
+            }
+
+            Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            scaleX = if (isOneHanded) 0.78f else 1f
+                            scaleY = if (isOneHanded) 0.78f else 1f
+                            transformOrigin = origin
+                        }
+                ) {
+                    when (state.bootPhase) {
+                        KaiyroBootPhase.POWERED_OFF -> KaiyroPoweredOffScreen { state.runBootSequence(KaiyroBootPhase.LOCK_SCREEN) }
+                        KaiyroBootPhase.BOOTING -> KaiyroBootScreen(state.bootProgress, state.bootStatusText, false)
+                        KaiyroBootPhase.SHUTTING_DOWN -> KaiyroBootScreen(1f, "Syncing sandbox...", true)
+                        KaiyroBootPhase.RECOVERY -> KaiyroRecoveryConsole(state)
+                        KaiyroBootPhase.AOD -> KaiyroAodScreen(state)
+                        KaiyroBootPhase.LOCK_SCREEN -> KaiyroLockScreen(state)
+                        KaiyroBootPhase.HOME_DESKTOP -> {
+                            KaiyroHomeDesktop(state)
+
+                            AnimatedVisibility(
+                                visible = state.activeAppPkg != null,
+                                enter = scaleIn(initialScale = 0.92f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) + fadeIn(tween(animDuration)),
+                                exit = scaleOut(targetScale = 0.92f, animationSpec = tween(animDuration)) + fadeOut(tween(animDuration))
+                            ) {
+                                val primary = state.activeAppPkg ?: return@AnimatedVisibility
+                                val secondary = state.splitSecondaryPkg
+                                if (secondary != null) {
+                                    Column(Modifier.fillMaxSize()) {
+                                        Box(Modifier.weight(1f).fillMaxWidth()) { KaiyroRenderApp(primary, state, false) }
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().height(26.dp).background(Color(0xFF0B111E)),
+                                            horizontalArrangement = Arrangement.Center,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .width(64.dp).height(5.dp).clip(RoundedCornerShape(3.dp))
+                                                    .background(KaiyroCyan).clickable { state.splitSecondaryPkg = null }
+                                            )
+                                        }
+                                        Box(Modifier.weight(1f).fillMaxWidth()) { KaiyroRenderApp(secondary, state, true) }
+                                    }
+                                } else {
+                                    KaiyroRenderApp(primary, state, false)
+                                }
+                            }
+
+                            state.floatingWindows.toList().forEach { fw ->
+                                KaiyroFloatingWindowCard(
+                                    window = fw,
+                                    onMove = { dx, dy ->
+                                        val i = state.floatingWindows.indexOfFirst { it.packageName == fw.packageName }
+                                        if (i >= 0) state.floatingWindows[i] = state.floatingWindows[i].copy(
+                                            offsetX = (state.floatingWindows[i].offsetX + dx).coerceIn(-120f, 340f),
+                                            offsetY = (state.floatingWindows[i].offsetY + dy).coerceIn(40f, 680f)
+                                        )
+                                    },
+                                    onResize = { dw, dh ->
+                                        val i = state.floatingWindows.indexOfFirst { it.packageName == fw.packageName }
+                                        if (i >= 0) state.floatingWindows[i] = state.floatingWindows[i].copy(
+                                            widthDp = (state.floatingWindows[i].widthDp + dw).coerceIn(220f, 380f),
+                                            heightDp = (state.floatingWindows[i].heightDp + dh).coerceIn(260f, 560f)
+                                        )
+                                    },
+                                    onToggleMinimize = {
+                                        val i = state.floatingWindows.indexOfFirst { it.packageName == fw.packageName }
+                                        if (i >= 0) state.floatingWindows[i] = state.floatingWindows[i].copy(minimizedToBubble = !state.floatingWindows[i].minimizedToBubble)
+                                    },
+                                    onMaximize = { state.floatingWindows.removeAll { it.packageName == fw.packageName }; state.launchApp(fw.packageName) },
+                                    onClose = { state.floatingWindows.removeAll { it.packageName == fw.packageName } }
+                                ) { KaiyroRenderApp(fw.packageName, state, true) }
+                            }
+
+                            state.appInfoPkg?.let { pkg ->
+                                state.apps.firstOrNull { it.packageName == pkg }?.let { app -> KaiyroAppInfoScreen(app, state) }
+                            }
+
+                            if (cfg.smartSidebarEnabled && !state.ccOpen && !state.shadeOpen) {
+                                KaiyroSmartSidebar(state)
+                            }
+
+                            if (cfg.liveCaptionEnabled) {
+                                Text(
+                                    text = if (state.mediaTrack.isPlaying) "♪ [Live Caption] ${state.mediaTrack.title} — ${state.mediaTrack.artist}" else "[Live Caption] Listening...",
+                                    fontSize = 11.sp,
+                                    color = Color.White,
+                                    modifier = Modifier
+                                        .align(Alignment.BottomCenter)
+                                        .navigationBarsPadding()
+                                        .padding(bottom = 110.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(Color(0xD90A0E17))
+                                        .border(0.75.dp, KaiyroCyan.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
+
+                            // Virtual hardware side triggers
+                            Column(
+                                modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 112.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Box(Modifier.width(8.dp).height(48.dp).clip(RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp)).background(Color.White.copy(alpha = 0.35f)).clickable { state.volumeVisible = true })
+                                Box(Modifier.width(8.dp).height(36.dp).clip(RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp)).background(KaiyroCrimson.copy(alpha = 0.65f)).clickable { state.powerMenuVisible = true })
+                            }
+
+                            KaiyroStatusBar(
+                                state = state,
+                                lightContent = !(state.activeAppPkg != null && !cfg.isDarkMode) && cfg.wallpaperHomeId != 2,
+                                modifier = Modifier.align(Alignment.TopCenter)
+                            )
+
+                            KaiyroNavigationBar(state, modifier = Modifier.align(Alignment.BottomCenter))
+
+                            AnimatedVisibility(visible = state.shadeOpen, enter = slideInVertically { -it } + fadeIn(), exit = slideOutVertically { -it } + fadeOut()) {
+                                KaiyroNotificationShade(state)
+                            }
+                            AnimatedVisibility(visible = state.ccOpen, enter = slideInVertically { -it } + fadeIn(), exit = slideOutVertically { -it } + fadeOut()) {
+                                KaiyroControlCenter(state)
+                            }
+                            AnimatedVisibility(visible = state.recentsVisible, enter = fadeIn() + scaleIn(initialScale = 0.94f), exit = fadeOut()) {
+                                KaiyroRecentsOverlay(state)
+                            }
+                            AnimatedVisibility(visible = state.volumeVisible, enter = fadeIn(), exit = fadeOut()) {
+                                KaiyroVolumePanel(state)
+                            }
+                            AnimatedVisibility(visible = state.aiOverlayVisible, enter = fadeIn(tween(220)), exit = fadeOut(tween(180))) {
+                                KaiyroAiOverlay(state)
+                            }
+                        }
+                    }
+
+                    if (state.powerMenuVisible) KaiyroPowerMenu(state)
+                    if (state.emergencyVisible) KaiyroEmergencyDialog { state.emergencyVisible = false }
+                    if (state.flashlightSliderOpen) KaiyroFlashlightDialog(cfg.flashlightLevel, { l -> state.updateConfig { copy(flashlightLevel = l) } }) { state.flashlightSliderOpen = false }
+                    if (state.recorderDialogOpen) KaiyroRecorderDialog(state)
+                    if (state.screenshotOverlayOpen) KaiyroPartialScreenshot(state)
+                    state.pendingRootPrompt?.let { KaiyroRootModal(it) }
+                    state.pendingApkInstall?.let { apk -> KaiyroApkInstallerModal(apk, { state.confirmInstallApk(apk) }) { state.pendingApkInstall = null } }
+
+                    if (state.bootPhase != KaiyroBootPhase.POWERED_OFF) {
+                        KaiyroEnvironmentOverlays(cfg, state.edgeLightingPulse, state.currentFps)
+                    }
+                    state.toastMessage?.let { msg ->
+                        Box(
+                            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(bottom = 84.dp, start = 24.dp, end = 24.dp),
+                            contentAlignment = Alignment.BottomCenter
+                        ) {
+                            Text(
+                                text = msg,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White,
+                                modifier = Modifier.clip(RoundedCornerShape(24.dp)).background(Color(0xE6101622)).border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(24.dp)).padding(horizontal = 16.dp, vertical = 10.dp)
+                            )
+                        }
+                    }
+                }
+
+                if (isOneHanded) {
+                    AssistChip(
+                        onClick = { state.updateConfig { copy(oneHandedSide = KaiyroOneHanded.NONE) } },
+                        label = { Text("Exit One-Handed") },
+                        modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 18.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ================================================================================================
+// 4. SHARED UI COMPONENTS (ICON, OVERLAYS, POWER MENU)
+// ================================================================================================
+
+private fun kaiyroIconShape(style: KaiyroIconShape, sizeDp: Dp): Shape = when (style) {
+    KaiyroIconShape.CIRCLE -> CircleShape
+    KaiyroIconShape.SQUIRCLE -> RoundedCornerShape(sizeDp * 0.28f)
+    KaiyroIconShape.ROUNDED -> RoundedCornerShape(sizeDp * 0.20f)
+    KaiyroIconShape.SHARP -> RoundedCornerShape(sizeDp * 0.10f)
+}
+
+@Composable
+private fun KaiyroAppIcon(packageName: String, shapeStyle: KaiyroIconShape = KaiyroIconShape.SQUIRCLE, size: Dp = 54.dp, modifier: Modifier = Modifier) {
+    val (icon, sCol, eCol) = when (packageName) {
+        KaiyroCoreApp.SETTINGS.pkg -> Triple(Icons.Rounded.Tune, Color(0xFF475569), Color(0xFF1E293B))
+        KaiyroCoreApp.FILES.pkg -> Triple(Icons.Rounded.FolderOpen, Color(0xFFF59E0B), Color(0xFFD97706))
+        KaiyroCoreApp.BROWSER.pkg -> Triple(Icons.Rounded.Public, Color(0xFF0EA5E9), Color(0xFF2563EB))
+        KaiyroCoreApp.TERMINAL.pkg -> Triple(Icons.Rounded.Terminal, Color(0xFF10B981), Color(0xFF064E3B))
+        KaiyroCoreApp.ROOT_MANAGER.pkg -> Triple(Icons.Rounded.Security, Color(0xFF059669), Color(0xFF115E59))
+        KaiyroCoreApp.CLOCK.pkg -> Triple(Icons.Rounded.Schedule, Color(0xFF334155), Color(0xFF0F172A))
+        KaiyroCoreApp.CALCULATOR.pkg -> Triple(Icons.Rounded.Calculate, Color(0xFFF97316), Color(0xFFEA580C))
+        KaiyroCoreApp.NOTES.pkg -> Triple(Icons.Rounded.Description, Color(0xFFEAB308), Color(0xFFCA8A04))
+        KaiyroCoreApp.GALLERY.pkg -> Triple(Icons.Rounded.PhotoLibrary, Color(0xFFEC4899), Color(0xFF9333EA))
+        KaiyroCoreApp.CAMERA.pkg -> Triple(Icons.Rounded.CameraAlt, Color(0xFF6366F1), Color(0xFF312E81))
+        KaiyroCoreApp.APP_STORE.pkg -> Triple(Icons.Rounded.ShoppingBag, Color(0xFF2563EB), Color(0xFF7C3AED))
+        else -> Triple(Icons.Rounded.Apps, Color(0xFF06B6D4), Color(0xFF3B82F6))
+    }
+    val shape = kaiyroIconShape(shapeStyle, size)
+    Box(
+        modifier = modifier.size(size).clip(shape).background(Brush.linearGradient(listOf(sCol, eCol))).border(0.75.dp, Color.White.copy(alpha = 0.22f), shape),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, contentDescription = packageName, tint = Color.White, modifier = Modifier.fillMaxSize(0.50f))
+    }
+}
+
+@Composable
+private fun KaiyroEnvironmentOverlays(config: KaiyroConfig, edgePulse: Long, currentFps: Int) {
+    var edgeAlpha by remember { mutableFloatStateOf(0f) }
+    val animAlpha by animateFloatAsState(edgeAlpha, tween((650 * config.animationScale).toInt().coerceAtLeast(180)), label = "edge")
+    LaunchedEffect(edgePulse) {
+        if (edgePulse > 0L && config.edgeLightingEnabled) { edgeAlpha = 0.95f; delay(1300L); edgeAlpha = 0f }
+    }
+    val dimAlpha = ((1f - config.brightness) * 0.55f + if (config.extraDim) 0.28f else 0f).coerceIn(0f, 0.72f)
+    if (dimAlpha > 0.01f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dimAlpha)))
+    if (config.eyeComfortEnabled) Box(Modifier.fillMaxSize().background(Color(0xFFFFA940).copy(alpha = (0.08f + config.eyeComfortWarmth * 0.16f).coerceIn(0.06f, 0.24f))))
+    if (config.readingGrayscale) Box(Modifier.fillMaxSize().background(Color(0xFF8A8A8A).copy(alpha = 0.34f)))
+    if (animAlpha > 0.02f) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawRoundRect(
+                brush = Brush.sweepGradient(listOf(config.accent.primary, KaiyroCyan, KaiyroViolet, config.accent.secondary, config.accent.primary)),
+                cornerRadius = CornerRadius(48f, 48f),
+                style = Stroke(16f),
+                alpha = animAlpha
+            )
+        }
+    }
+    if (config.showLayoutBounds) {
+        Canvas(Modifier.fillMaxSize().alpha(0.32f)) {
+            val step = 64.dp.toPx()
+            var x = 0f; while (x < size.width) { drawLine(KaiyroCyan, Offset(x, 0f), Offset(x, size.height), 1f); x += step }
+            var y = 0f; while (y < size.height) { drawLine(KaiyroRose, Offset(0f, y), Offset(size.width, y), 1f); y += step }
+        }
+    }
+    if (config.showFpsHud) {
+        Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, end = 12.dp), contentAlignment = Alignment.TopEnd) {
+            Row(
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xCC090D16)).border(1.dp, KaiyroEmerald.copy(alpha = 0.6f), RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(Modifier.size(6.dp).clip(CircleShape).background(KaiyroEmerald))
+                Text("$currentFps FPS · ${config.performanceProfile.cpuGhz}", fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = KaiyroEmerald)
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroShowTapsTracker(enabled: Boolean, content: @Composable () -> Unit) {
+    var pos by remember { mutableStateOf<Offset?>(null) }
+    Box(
+        modifier = Modifier.fillMaxSize().pointerInput(enabled) {
+            if (!enabled) { pos = null; return@pointerInput }
+            awaitEachGesture {
+                while (true) {
+                    val c = awaitPointerEvent().changes.firstOrNull()
+                    if (c != null && c.pressed) pos = c.position else { pos = null; break }
+                }
+            }
+        }
+    ) {
+        content()
+        if (enabled && pos != null) {
+            Canvas(Modifier.fillMaxSize()) {
+                val p = pos ?: return@Canvas
+                drawCircle(Color.White.copy(alpha = 0.45f), 16.dp.toPx(), p)
+                drawCircle(KaiyroCyan, 16.dp.toPx(), p, style = Stroke(2.dp.toPx()))
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroPowerMenu(state: KaiyroOsState) {
+    val trackW = 280.dp; val thumbS = 56.dp
+    val maxPx = with(LocalDensity.current) { (trackW - thumbS - 8.dp).toPx() }
+    var offX by remember { mutableFloatStateOf(0f) }
+
+    Box(
+        modifier = Modifier.fillMaxSize().background(Color(0xD905070D)).clickable { state.powerMenuVisible = false }.padding(28.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier.widthIn(max = 380.dp).fillMaxWidth().clickable(enabled = false) {},
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
+            Text("Power Options", style = MaterialTheme.typography.headlineMedium, color = Color.White)
+            Box(
+                modifier = Modifier.width(trackW).height(64.dp).kaiyroLiquidGlass(RoundedCornerShape(32.dp), Color(0x45EF4444), 0.42f).padding(4.dp),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                Text("Slide to Power Off", color = Color.White.copy(alpha = (1f - offX / maxPx).coerceIn(0.1f, 0.9f)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.Center).padding(start = 28.dp))
+                Box(
+                    modifier = Modifier.offset { IntOffset(offX.roundToInt(), 0) }.size(thumbS).clip(CircleShape).background(KaiyroCrimson).border(1.dp, Color.White.copy(alpha = 0.4f), CircleShape)
+                        .draggable(
+                            state = rememberDraggableState { offX = (offX + it).coerceIn(0f, maxPx) },
+                            orientation = Orientation.Horizontal,
+                            onDragStopped = { if (offX > maxPx * 0.78f) state.powerOff() else offX = 0f }
+                        ),
+                    contentAlignment = Alignment.Center
+                ) { Icon(Icons.Rounded.PowerSettingsNew, contentDescription = "Power Off", tint = Color.White) }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                KaiyroPowerTile(Icons.Rounded.RestartAlt, "Restart", KaiyroEmerald, Modifier.weight(1f)) { state.restartOs() }
+                KaiyroPowerTile(Icons.Rounded.Build, "Recovery", KaiyroAmber, Modifier.weight(1f)) { state.rebootToRecovery() }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                KaiyroPowerTile(Icons.Rounded.Lock, "Lockdown", Color(0xFF60A5FA), Modifier.weight(1f)) {
+                    state.closeAllOverlays(); state.updateConfig { copy(lockdownMode = true) }; state.bootPhase = KaiyroBootPhase.LOCK_SCREEN; state.showToast("Lockdown active")
+                }
+                KaiyroPowerTile(Icons.Rounded.MedicalServices, "Emergency", KaiyroCrimson, Modifier.weight(1f)) { state.powerMenuVisible = false; state.emergencyVisible = true }
+            }
+            TextButton({ state.powerMenuVisible = false }) { Text("Cancel", color = Color.White.copy(alpha = 0.78f)) }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroPowerTile(icon: ImageVector, label: String, tint: Color, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(22.dp)).background(KaiyroObsidianElevated).border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(22.dp)).clickable(onClick = onClick).padding(vertical = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(Modifier.size(44.dp).clip(CircleShape).background(tint.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = label, tint = tint)
+        }
+        Text(label, style = MaterialTheme.typography.titleMedium, color = Color.White)
+    }
+}
+
+@Composable
+private fun KaiyroEmergencyDialog(onDismiss: () -> Unit) {
+    var sos by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize().background(Color(0xF511090C)).statusBarsPadding().navigationBarsPadding().padding(24.dp)) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text("Emergency & Medical ID", style = MaterialTheme.typography.headlineMedium, color = Color.White)
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = Color.White) }
+                }
+                listOf("Owner" to "Alex Mercer", "Blood Type" to "O Positive (O+)", "Allergies" to "Penicillin", "Contact" to "Maya Lin · +1 (555) 014-8923").forEach { (k, v) ->
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFF1F1418)).padding(16.dp)) {
+                        Text(k, style = MaterialTheme.typography.labelMedium, color = Color(0xFFFFA8B0))
+                        Text(v, style = MaterialTheme.typography.titleMedium, color = Color.White)
+                    }
+                }
+            }
+            Button(onClick = { sos = true }, colors = ButtonDefaults.buttonColors(containerColor = KaiyroCrimson), modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                Icon(Icons.Rounded.Call, contentDescription = null); Spacer(Modifier.width(8.dp))
+                Text(if (sos) "SOS Dispatched (Simulated)" else "Trigger Emergency SOS")
+            }
+        }
+    }
+}
+
+// ================================================================================================
+// 5. BOOT, RECOVERY, AOD & DEPTH LOCK SCREEN
+// ================================================================================================
+
+@Composable
+private fun KaiyroPoweredOffScreen(onBoot: () -> Unit) {
+    var holding by remember { mutableStateOf(false) }
+    var prog by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(holding) {
+        if (holding) {
+            while (prog < 1f && holding) { delay(28L); prog = (prog + 0.03f).coerceAtMost(1f) }
+            if (prog >= 1f) onBoot()
+        } else prog = 0f
+    }
+    Box(
+        modifier = Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) {
+            detectTapGestures(onPress = { holding = true; tryAwaitRelease(); holding = false })
+        },
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            Box(Modifier.size(92.dp), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.fillMaxSize()) {
+                    drawCircle(Color.White.copy(alpha = 0.08f), style = Stroke(4.dp.toPx()))
+                    if (prog > 0f) drawArc(KaiyroSapphire, -90f, 360f * prog, false, style = Stroke(4.dp.toPx(), cap = StrokeCap.Round))
+                }
+                Icon(Icons.Rounded.PowerSettingsNew, contentDescription = "Boot", tint = Color.White.copy(alpha = if (holding) 0.95f else 0.3f), modifier = Modifier.size(34.dp))
+            }
+            Text(if (holding) "Powering on..." else "Powered Off · Hold anywhere to boot", color = Color.White.copy(alpha = 0.5f))
+        }
+    }
+}
+
+@Composable
+private fun KaiyroBootScreen(progress: Float, statusText: String, shuttingDown: Boolean) {
+    val pulse by rememberInfiniteTransition(label = "bp").animateFloat(0.65f, 1.15f, infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "p")
+    Box(Modifier.fillMaxSize().background(KaiyroVoidBlack), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            Box(Modifier.size(116.dp), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.fillMaxSize()) {
+                    drawCircle(Brush.radialGradient(listOf(KaiyroSapphire.copy(alpha = 0.45f * pulse), Color.Transparent)), radius = size.minDimension * 0.58f)
+                    drawCircle(Brush.sweepGradient(listOf(KaiyroSapphire, KaiyroCyan, KaiyroViolet, KaiyroSapphire)), radius = size.minDimension * 0.36f, style = Stroke(3.dp.toPx()))
+                }
+                Text("K", fontFamily = KaiyroDisplayFont, fontWeight = FontWeight.Bold, fontSize = 36.sp, color = Color.White)
+            }
+            Text(if (shuttingDown) "Shutting Down" else "KaiyroOS", style = MaterialTheme.typography.headlineLarge, color = Color.White, letterSpacing = 2.sp)
+            Text(if (shuttingDown) "Syncing sandbox partitions..." else statusText, fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = Color.White.copy(alpha = 0.55f))
+            if (!shuttingDown) LinearProgressIndicator(progress = { progress }, modifier = Modifier.width(200.dp).height(3.dp).clip(RoundedCornerShape(2.dp)), color = KaiyroCyan)
+        }
+    }
+}
+
+@Composable
+private fun KaiyroRecoveryConsole(state: KaiyroOsState) {
+    var showLogs by remember { mutableStateOf(false) }
+    var showParts by remember { mutableStateOf(false) }
+    Column(
+        modifier = Modifier.fillMaxSize().background(Color(0xFF050806)).statusBarsPadding().navigationBarsPadding().padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("KAIYRO RECOVERY v3.2 (VIRTUAL BOOTLOADER)", fontFamily = KaiyroMonoFont, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = KaiyroEmerald)
+        Text("Model: ${state.config.spoofModel} · Root: ${if (state.config.rootMountedInRecovery) "RW" else "RO"}", fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = Color(0xFF9DE6B8))
+        HorizontalDivider(color = KaiyroEmerald.copy(alpha = 0.35f))
+        RecoveryItem("1. Reboot System Now") { state.runBootSequence(KaiyroBootPhase.LOCK_SCREEN) }
+        RecoveryItem("2. Wipe Virtual Cache Partition") { state.apps.indices.forEach { state.apps[it] = state.apps[it].copy(cacheSizeMb = 0.2f) }; state.showToast("Cache wiped") }
+        RecoveryItem("3. Toggle Root Mount [${if (state.config.rootMountedInRecovery) "ON" else "OFF"}]") { state.updateConfig { copy(rootMountedInRecovery = !rootMountedInRecovery, rootEnabled = !rootMountedInRecovery) } }
+        RecoveryItem("4. Inspect Sandbox Partitions") { showParts = !showParts; showLogs = false }
+        RecoveryItem("5. View System Logs") { showLogs = !showLogs; showParts = false }
+        RecoveryItem("6. Power Off") { state.powerOff() }
+        if (showParts) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Color(0xFF0B140E)).padding(12.dp)) {
+                listOf("/virtual/system  1.8/4.0 GB", "/virtual/data    6.2/256 GB", "/virtual/sdcard  4.1/256 GB").forEach { Text(it, fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = Color(0xFFD2F9DF)) }
+            }
+        }
+        if (showLogs) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Color(0xFF0B140E)).padding(10.dp)) {
+                items(state.systemLogs) { e -> Text("${e.timestamp} [${e.level}/${e.tag}] ${e.message}", fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = if (e.level == "WARN") KaiyroAmber else Color(0xFF9DE6B8)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecoveryItem(title: String, onClick: () -> Unit) {
+    Text(
+        title,
+        fontFamily = KaiyroMonoFont,
+        color = KaiyroEmerald,
+        fontSize = 13.sp,
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Color(0xFF0E1A12)).border(1.dp, KaiyroEmerald.copy(alpha = 0.25f), RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(12.dp)
+    )
+}
+
+@Composable
+private fun KaiyroAodScreen(state: KaiyroOsState) {
+    Box(Modifier.fillMaxSize().background(Color.Black).clickable { state.bootPhase = KaiyroBootPhase.LOCK_SCREEN }, contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(state.timeStr, fontSize = 72.sp, fontWeight = FontWeight.Light, color = Color.White.copy(alpha = 0.72f))
+            Text(state.dateStr, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.5f))
+            Text("${state.config.batteryPct}% · ${state.notifications.count { it.isActive }} alerts", fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = KaiyroCyan.copy(alpha = 0.7f))
+        }
+    }
+}
+
+@Composable
+private fun KaiyroLockScreen(state: KaiyroOsState) {
+    val cfg = state.config
+    var showPin by remember(cfg.lockdownMode) { mutableStateOf(cfg.lockdownMode) }
+    var pin by remember { mutableStateOf("") }
+
+    Box(Modifier.fillMaxSize()) {
+        KaiyroProceduralWallpaper(cfg.wallpaperLockId)
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x44000000), Color(0x11000000), Color(0x88000000)))))
+        Column(
+            modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(top = 24.dp)) {
+                Icon(if (cfg.lockdownMode) Icons.Rounded.Lock else Icons.Rounded.LockOpen, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                Text(state.dateStr.uppercase(), style = MaterialTheme.typography.labelLarge, letterSpacing = 2.sp, color = Color.White.copy(alpha = 0.85f))
+                Text(
+                    text = state.timeStr,
+                    fontFamily = if (cfg.lockClockStyle == KaiyroClockStyle.MINIMAL_MONO) KaiyroMonoFont else KaiyroDisplayFont,
+                    fontWeight = if (cfg.lockClockStyle == KaiyroClockStyle.EDITORIAL) FontWeight.Light else FontWeight.Bold,
+                    fontSize = if (cfg.lockClockStyle == KaiyroClockStyle.DEPTH_BOLD) 84.sp else 68.sp,
+                    color = Color(cfg.lockClockColorHex)
+                )
+                if (cfg.lockdownMode) Text("LOCKDOWN ACTIVE · PIN REQUIRED (2580)", fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = KaiyroAmber)
+            }
+
+            if (showPin) {
+                Column(
+                    modifier = Modifier.clip(RoundedCornerShape(28.dp)).background(Color(0xD60C111D)).border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(28.dp)).padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(if (state.pinError) "Wrong PIN · Try 2580" else "Enter Passcode", color = if (state.pinError) KaiyroCrimson else Color.White)
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        repeat(4) { i -> Box(Modifier.size(13.dp).clip(CircleShape).background(if (i < pin.length) KaiyroCyan else Color.White.copy(alpha = 0.25f))) }
+                    }
+                    listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("C", "0", "⌫")).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            row.forEach { k ->
+                                Box(
+                                    modifier = Modifier.size(54.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).clickable {
+                                        when (k) {
+                                            "C" -> if (!cfg.lockdownMode) showPin = false
+                                            "⌫" -> if (pin.isNotEmpty()) pin = pin.dropLast(1)
+                                            else -> {
+                                                pin += k
+                                                if (pin.length == 4) {
+                                                    if (pin == cfg.pinCode) { state.pinError = false; state.updateConfig { copy(lockdownMode = false) }; state.bootPhase = KaiyroBootPhase.HOME_DESKTOP }
+                                                    else { state.pinError = true; pin = "" }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    contentAlignment = Alignment.Center
+                                ) { Text(k, fontSize = 18.sp, color = Color.White) }
+                            }
+                        }
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    state.notifications.filter { it.isActive }.take(3).forEach { n ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xB80E1420)).border(0.75.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(18.dp)).padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = cfg.accent.secondary, modifier = Modifier.size(18.dp))
+                            Column { Text(n.title, color = Color.White, style = MaterialTheme.typography.titleMedium); Text(n.body, color = Color.White.copy(alpha = 0.72f), style = MaterialTheme.typography.bodySmall, maxLines = 1) }
+                        }
+                    }
+                }
+            }
+
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(54.dp).kaiyroLiquidGlass(CircleShape, if (cfg.flashlightLevel > 0) KaiyroAmber.copy(alpha = 0.45f) else Color(0x45182236)).clickable { state.updateConfig { copy(flashlightLevel = if (flashlightLevel > 0) 0 else 3) } }, contentAlignment = Alignment.Center) {
+                    Icon(if (cfg.flashlightLevel > 0) Icons.Rounded.FlashlightOn else Icons.Rounded.FlashlightOff, contentDescription = "Flash", tint = Color.White)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(Modifier.size(66.dp).kaiyroLiquidGlass(CircleShape, cfg.accent.primary.copy(alpha = 0.30f), 0.45f).clickable { if (cfg.lockdownMode) showPin = true else state.bootPhase = KaiyroBootPhase.HOME_DESKTOP }, contentAlignment = Alignment.Center) {
+                        Icon(if (cfg.lockdownMode) Icons.Rounded.Pin else Icons.Rounded.Fingerprint, contentDescription = "Unlock", tint = Color.White, modifier = Modifier.size(34.dp))
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(if (showPin) "Biometric" else "PIN", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp, modifier = Modifier.clickable { if (!cfg.lockdownMode) showPin = !showPin })
+                        Text("AOD", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp, modifier = Modifier.clickable { state.bootPhase = KaiyroBootPhase.AOD })
+                    }
+                }
+                Box(Modifier.size(54.dp).kaiyroLiquidGlass(CircleShape, Color(0x45182236)).clickable { state.bootPhase = KaiyroBootPhase.HOME_DESKTOP; state.launchApp(KaiyroCoreApp.CAMERA.pkg) }, contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.CameraAlt, contentDescription = "Camera", tint = Color.White)
+                }
+            }
+        }
+    }
+}
+
+// ================================================================================================
+// 6. STATUS BAR, DYNAMIC PILL, CONTROL CENTER & SHADE
+// ================================================================================================
+
+@Composable
+private fun KaiyroStatusBar(state: KaiyroOsState, lightContent: Boolean, modifier: Modifier = Modifier) {
+    val cfg = state.config
+    val fg = if (lightContent) Color.White else Color(0xFF0F172A)
+    val muted = fg.copy(alpha = 0.72f)
+    val mode = state.pillMode
+
+    Box(modifier = modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 4.dp)) {
+        Row(Modifier.fillMaxWidth().height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(
+                modifier = Modifier.weight(1f).fillMaxHeight().clickable { if (cfg.shadeMode == KaiyroShadeMode.COMBINED) state.ccOpen = true else { state.shadeOpen = true; state.ccOpen = false } },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Text(if (cfg.showSeconds) state.timeSecStr else state.timeStr, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, color = fg)
+                if (cfg.showNetworkSpeed) Text(state.networkSpeedText, fontFamily = KaiyroMonoFont, fontSize = 9.sp, color = muted)
+                if (cfg.rootEnabled) Icon(Icons.Rounded.Security, contentDescription = "Root", tint = KaiyroRootAmber, modifier = Modifier.size(11.dp))
+            }
+
+            // Dynamic Live Pill
+            val pillLabel = when (mode) {
+                KaiyroPillMode.DOWNLOAD -> "${((state.downloadProgress?.progress ?: 0f) * 100).toInt()}%"
+                KaiyroPillMode.SCREEN_RECORDING -> formatMmSs(state.recordingSeconds)
+                KaiyroPillMode.TIMER -> formatMmSs(state.timerRemainingSec)
+                KaiyroPillMode.STOPWATCH -> formatMmSs(state.stopwatchSec)
+                KaiyroPillMode.CHARGING -> "${cfg.chargingWatts}W"
+                KaiyroPillMode.MEDIA -> "♪"
+                KaiyroPillMode.HOTSPOT -> "${cfg.hotspotConnectedCount}"
+                KaiyroPillMode.IDLE -> ""
+            }
+            val dotCol = when (mode) {
+                KaiyroPillMode.SCREEN_RECORDING -> KaiyroCrimson
+                KaiyroPillMode.CHARGING -> KaiyroEmerald
+                KaiyroPillMode.DOWNLOAD -> KaiyroCyan
+                KaiyroPillMode.TIMER, KaiyroPillMode.STOPWATCH -> KaiyroAmber
+                else -> Color.White.copy(alpha = 0.25f)
+            }
+            Row(
+                modifier = Modifier.height(26.dp).widthIn(min = 78.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF05070B)).border(0.75.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(14.dp)).clickable { state.pillExpanded = !state.pillExpanded }.padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
+            ) {
+                Box(Modifier.size(6.dp).clip(CircleShape).background(dotCol))
+                if (pillLabel.isNotEmpty()) Text(pillLabel, fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = Color.White)
+            }
+
+            Row(
+                modifier = Modifier.weight(1f).fillMaxHeight().clickable { state.ccOpen = true; state.shadeOpen = false },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End)
+            ) {
+                if (cfg.privacyCamActive || cfg.privacyMicActive) Box(Modifier.size(7.dp).clip(CircleShape).background(KaiyroPrivacyGreen))
+                if (cfg.dndEnabled) Icon(Icons.Rounded.DoNotDisturbOn, contentDescription = null, tint = muted, modifier = Modifier.size(12.dp))
+                if (state.alarms.any { it.enabled }) Icon(Icons.Rounded.Alarm, contentDescription = null, tint = muted, modifier = Modifier.size(12.dp))
+                if (cfg.showVpnIcon) Icon(Icons.Rounded.VpnKey, contentDescription = null, tint = KaiyroCyan, modifier = Modifier.size(12.dp))
+                if (cfg.bluetoothEnabled) Icon(Icons.Rounded.Bluetooth, contentDescription = null, tint = muted, modifier = Modifier.size(12.dp))
+                if (cfg.airplaneMode) Icon(Icons.Rounded.AirplanemodeActive, contentDescription = null, tint = fg, modifier = Modifier.size(13.dp))
+                else if (cfg.wifiEnabled) Icon(Icons.Rounded.Wifi, contentDescription = null, tint = fg, modifier = Modifier.size(13.dp))
+                else if (cfg.mobileDataEnabled) Icon(Icons.Rounded.SignalCellularAlt, contentDescription = null, tint = fg, modifier = Modifier.size(13.dp))
+                Text("${cfg.batteryPct}%", fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = if (cfg.isCharging) KaiyroEmerald else fg)
+            }
+        }
+
+        AnimatedVisibility(
+            visible = state.pillExpanded,
+            enter = expandVertically(spring(stiffness = Spring.StiffnessMediumLow)) + fadeIn(),
+            exit = shrinkVertically() + fadeOut(),
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 34.dp)
+        ) {
+            Column(
+                modifier = Modifier.widthIn(max = 350.dp).fillMaxWidth().kaiyroLiquidGlass(RoundedCornerShape(26.dp), Color(0xEB0B101B), 0.38f).padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                when (mode) {
+                    KaiyroPillMode.SCREEN_RECORDING -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Recording · ${formatMmSs(state.recordingSeconds)}", color = Color.White, style = MaterialTheme.typography.titleMedium)
+                        Button(onClick = { state.toggleScreenRecording() }, colors = ButtonDefaults.buttonColors(containerColor = KaiyroCrimson)) { Text("Stop") }
+                    }
+                    KaiyroPillMode.TIMER -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Timer · ${formatMmSs(state.timerRemainingSec)}", fontFamily = KaiyroMonoFont, color = KaiyroAmber, fontSize = 18.sp)
+                        IconButton(onClick = { state.timerRunning = false; state.timerRemainingSec = 0 }) { Icon(Icons.Rounded.Stop, contentDescription = "Stop", tint = KaiyroCrimson) }
+                    }
+                    KaiyroPillMode.DOWNLOAD -> Column {
+                        Text("${state.downloadProgress?.fileName}", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                        LinearProgressIndicator(progress = { state.downloadProgress?.progress ?: 0f }, modifier = Modifier.fillMaxWidth(), color = KaiyroCyan)
+                    }
+                    else -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        Column(Modifier.weight(1f)) {
+                            Text(state.mediaTrack.title, color = Color.White, style = MaterialTheme.typography.titleMedium)
+                            Text(state.mediaTrack.artist, color = Color.White.copy(alpha = 0.65f), style = MaterialTheme.typography.bodySmall)
+                        }
+                        IconButton(onClick = { state.mediaTrack = state.mediaTrack.copy(isPlaying = !state.mediaTrack.isPlaying) }) {
+                            Icon(if (state.mediaTrack.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = "Play", tint = Color.White)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KaiyroControlCenter(state: KaiyroOsState) {
+    val cfg = state.config
+    var expanded by remember { mutableStateOf<String?>(null) }
+    var page by remember { mutableIntStateOf(0) }
+    val bg = if (cfg.isDarkMode) Color(0xF50B0F18) else Color(0xF5F1F5FA)
+    val card = if (cfg.isDarkMode) KaiyroObsidianElevated else Color.White
+    val txt = if (cfg.isDarkMode) Color.White else Color(0xFF0F172A)
+
+    Column(
+        modifier = Modifier.fillMaxSize().background(bg).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Control Center", style = MaterialTheme.typography.headlineMedium, color = txt)
+                FilterChip(selected = false, onClick = { state.ccOpen = false; state.shadeOpen = true }, label = { Text("Alerts", fontSize = 11.sp) })
+            }
+            Row {
+                IconButton(onClick = { state.ccOpen = false; state.powerMenuVisible = true }) { Icon(Icons.Rounded.PowerSettingsNew, contentDescription = "Power", tint = KaiyroCrimson) }
+                IconButton(onClick = { state.launchApp(KaiyroCoreApp.SETTINGS.pkg) }) { Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = txt) }
+                IconButton(onClick = { state.ccOpen = false }) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = txt) }
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            KaiyroHeroPill(Icons.Rounded.Wifi, "Wi-Fi", if (cfg.wifiEnabled) state.wifiNetworks.firstOrNull { it.connected }?.ssid ?: "On" else "Off", cfg.wifiEnabled, cfg.accent.primary, txt, card, Modifier.weight(1f), { state.updateConfig { copy(wifiEnabled = !wifiEnabled, airplaneMode = false) } }) { expanded = if (expanded == "wifi") null else "wifi" }
+            KaiyroHeroPill(Icons.Rounded.Bluetooth, "Bluetooth", if (cfg.bluetoothEnabled) "${state.btDevices.count { it.connected }} linked" else "Off", cfg.bluetoothEnabled, cfg.accent.primary, txt, card, Modifier.weight(1f), { state.updateConfig { copy(bluetoothEnabled = !bluetoothEnabled) } }) { expanded = if (expanded == "bt") null else "bt" }
+        }
+        if (expanded == "wifi") {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                state.wifiNetworks.forEach { n ->
+                    Row(Modifier.fillMaxWidth().clickable {
+                        state.wifiNetworks.indices.forEach { i -> state.wifiNetworks[i] = state.wifiNetworks[i].copy(connected = state.wifiNetworks[i].ssid == n.ssid) }
+                        state.updateConfig { copy(wifiEnabled = true, airplaneMode = false) }
+                    }.padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("${n.ssid} (${n.band})", color = txt)
+                        if (n.connected) Text("Connected", color = cfg.accent.primary, fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+        if (expanded == "bt") {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                state.btDevices.forEachIndexed { idx, d ->
+                    Row(Modifier.fillMaxWidth().clickable { state.btDevices[idx] = d.copy(connected = !d.connected) }.padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("${d.name} · ${d.batteryPct}%", color = txt)
+                        Text(if (d.connected) "Active" else "Link", color = if (d.connected) KaiyroEmerald else txt.copy(alpha = 0.6f), fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(card).padding(14.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Rounded.LightMode, contentDescription = null, tint = KaiyroAmber)
+                Slider(value = cfg.brightness, onValueChange = { state.updateConfig { copy(brightness = it) } }, modifier = Modifier.weight(1f))
+                Text("${(cfg.brightness * 100).toInt()}%", fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = txt)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(cfg.autoBrightness, { state.updateConfig { copy(autoBrightness = !autoBrightness) } }, { Text("Auto", fontSize = 11.sp) })
+                FilterChip(cfg.extraDim, { state.updateConfig { copy(extraDim = !extraDim) } }, { Text("Extra Dim", fontSize = 11.sp) })
+                FilterChip(cfg.eyeComfortEnabled, { state.updateConfig { copy(eyeComfortEnabled = !eyeComfortEnabled) } }, { Text("Eye Comfort", fontSize = 11.sp) })
+            }
+        }
+
+        // Media output + selective Liquid Glass
+        Column(Modifier.fillMaxWidth().kaiyroLiquidGlass(RoundedCornerShape(24.dp), if (cfg.isDarkMode) Color(0xCC131B2D) else Color(0xCCFFFFFF)).padding(14.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(state.mediaTrack.title, style = MaterialTheme.typography.titleMedium, color = txt)
+                    Text("${state.mediaTrack.artist} · ${cfg.audioOutput.label}", style = MaterialTheme.typography.bodySmall, color = txt.copy(alpha = 0.65f))
+                }
+                IconButton({ state.mediaTrack = state.mediaTrack.copy(isPlaying = !state.mediaTrack.isPlaying) }) { Icon(if (state.mediaTrack.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = null, tint = txt) }
+                TextButton({ expanded = if (expanded == "media") null else "media" }) { Text("Output", fontSize = 11.sp) }
+            }
+            if (expanded == "media") {
+                KaiyroAudioOutput.entries.forEach { d ->
+                    Text("${if (cfg.audioOutput == d) "✓ " else ""}${d.label} (${d.subtitle})", color = txt, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().clickable { state.updateConfig { copy(audioOutput = d) } }.padding(vertical = 4.dp))
+                }
+            }
+        }
+
+        // Performance switcher
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(card).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            KaiyroPerfProfile.entries.forEach { p ->
+                val sel = cfg.performanceProfile == p
+                Box(Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(if (sel) Color(p.colorHex) else Color.Transparent).clickable { state.updateConfig { copy(performanceProfile = p) } }.padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+                    Text(p.label.substringBefore(" "), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = if (sel) Color.White else txt.copy(alpha = 0.65f))
+                }
+            }
+        }
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text("Quick Toggles · ${page + 1}/2", style = MaterialTheme.typography.labelLarge, color = txt.copy(alpha = 0.7f))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FilterChip(page == 0, { page = 0 }, { Text("1") }); FilterChip(page == 1, { page = 1 }, { Text("2") })
+            }
+        }
+        data class QuickToggleItem(val icon: ImageVector, val label: String, val active: Boolean, val onClick: () -> Unit)
+        val toggles = if (page == 0) listOf(
+            QuickToggleItem(Icons.Rounded.FlashlightOn, "Flash L${cfg.flashlightLevel}", cfg.flashlightLevel > 0) { state.updateConfig { copy(flashlightLevel = if (flashlightLevel > 0) 0 else 3) } },
+            QuickToggleItem(Icons.Rounded.Videocam, "Record", state.isRecording) { state.recorderDialogOpen = true },
+            QuickToggleItem(Icons.Rounded.Screenshot, "Capture", false) { state.triggerScreenshot(false) },
+            QuickToggleItem(Icons.Rounded.DarkMode, "Dark", cfg.isDarkMode) { state.updateConfig { copy(isDarkMode = !isDarkMode) } }
+        ) else listOf(
+            QuickToggleItem(Icons.Rounded.MenuBook, "Reading", cfg.readingGrayscale) { state.updateConfig { copy(readingGrayscale = !readingGrayscale) } },
+            QuickToggleItem(Icons.Rounded.WifiTethering, "Hotspot", cfg.hotspotEnabled) { state.updateConfig { copy(hotspotEnabled = !hotspotEnabled) } },
+            QuickToggleItem(Icons.Rounded.Smartphone, "OneHand", cfg.oneHandedSide != KaiyroOneHanded.NONE) { state.updateConfig { copy(oneHandedSide = if (oneHandedSide == KaiyroOneHanded.NONE) KaiyroOneHanded.RIGHT else KaiyroOneHanded.NONE) } },
+            QuickToggleItem(Icons.Rounded.Security, "Root", cfg.rootEnabled) { state.updateConfig { copy(rootEnabled = !rootEnabled) } }
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            toggles.forEach { (ic, lbl, act, fn) ->
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(Modifier.size(54.dp).clip(CircleShape).background(if (act) cfg.accent.primary else card).combinedClickable(onClick = fn, onLongClick = { if (ic == Icons.Rounded.FlashlightOn) state.flashlightSliderOpen = true }), contentAlignment = Alignment.Center) {
+                        Icon(ic, contentDescription = lbl, tint = if (act) Color.White else txt)
+                    }
+                    Text(lbl, fontSize = 11.sp, color = txt)
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KaiyroHeroPill(icon: ImageVector, title: String, subtitle: String, active: Boolean, accent: Color, txt: Color, card: Color, modifier: Modifier, onToggle: () -> Unit, onExpand: () -> Unit) {
+    val bgMod = if (active) modifier.kaiyroLiquidGlass(RoundedCornerShape(22.dp), accent.copy(alpha = 0.85f), 0.42f) else modifier.clip(RoundedCornerShape(22.dp)).background(card)
+    Row(bgMod.height(64.dp).combinedClickable(onClick = onToggle, onLongClick = onExpand).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(icon, contentDescription = title, tint = if (active) Color.White else txt)
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = if (active) Color.White else txt, maxLines = 1)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (active) Color.White.copy(alpha = 0.8f) else txt.copy(alpha = 0.6f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        IconButton(onClick = onExpand) { Icon(Icons.Rounded.ExpandMore, contentDescription = "Expand", tint = if (active) Color.White else txt, modifier = Modifier.size(18.dp)) }
+    }
+}
+
+@Composable
+private fun KaiyroNotificationShade(state: KaiyroOsState) {
+    var showHistory by remember { mutableStateOf(false) }
+    var replyId by remember { mutableStateOf<Int?>(null) }
+    var replyText by remember { mutableStateOf("") }
+    val bg = if (state.config.isDarkMode) Color(0xF50B0F18) else Color(0xF5F1F5FA)
+    val card = if (state.config.isDarkMode) KaiyroObsidianElevated else Color.White
+    val txt = if (state.config.isDarkMode) Color.White else Color(0xFF0F172A)
+    val list = if (showHistory) state.notifications else state.notifications.filter { it.isActive }
+
+    Column(Modifier.fillMaxSize().background(bg).statusBarsPadding().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text(if (showHistory) "Notification History" else "Notifications", style = MaterialTheme.typography.headlineMedium, color = txt)
+            Row {
+                FilterChip(showHistory, { showHistory = !showHistory }, { Text("History", fontSize = 11.sp) })
+                IconButton({ state.shadeOpen = false; state.ccOpen = true }) { Icon(Icons.Rounded.Tune, contentDescription = "CC", tint = txt) }
+                IconButton({ state.shadeOpen = false }) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = txt) }
+            }
+        }
+        LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(list, key = { it.id }) { n ->
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(n.appName.uppercase(), style = MaterialTheme.typography.labelSmall, color = state.config.accent.primary)
+                    Text(n.title, style = MaterialTheme.typography.titleMedium, color = txt)
+                    Text(n.body, style = MaterialTheme.typography.bodySmall, color = txt.copy(alpha = 0.7f))
+                    if (n.isActive) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            AssistChip({ replyId = if (replyId == n.id) null else n.id }, { Text("Reply", fontSize = 11.sp) })
+                            AssistChip({ val i = state.notifications.indexOfFirst { it.id == n.id }; if (i >= 0) state.notifications[i] = n.copy(isActive = false); state.showToast("Snoozed 15m") }, { Text("15m", fontSize = 11.sp) })
+                            AssistChip({ val i = state.notifications.indexOfFirst { it.id == n.id }; if (i >= 0) state.notifications[i] = n.copy(isActive = false); state.showToast("Snoozed 1h") }, { Text("1h", fontSize = 11.sp) })
+                        }
+                    }
+                    if (replyId == n.id) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            OutlinedTextField(replyText, { replyText = it }, placeholder = { Text("Reply...") }, modifier = Modifier.weight(1f), singleLine = true)
+                            IconButton({
+                                val i = state.notifications.indexOfFirst { it.id == n.id }
+                                if (i >= 0 && replyText.isNotBlank()) state.notifications[i] = n.copy(body = "${n.body}\nYou: $replyText")
+                                replyText = ""; replyId = null
+                            }) { Icon(Icons.Rounded.Send, contentDescription = "Send") }
+                        }
+                    }
+                }
+            }
+        }
+        if (!showHistory && list.isNotEmpty()) {
+            Button({ state.notifications.indices.forEach { state.notifications[it] = state.notifications[it].copy(isActive = false) } }, modifier = Modifier.fillMaxWidth()) { Text("Clear All") }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroFlashlightDialog(level: Int, onChange: (Int) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Flashlight Intensity ($level / 5)") },
+        text = { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { (0..5).forEach { l -> FilterChip(level == l, { onChange(l) }, { Text(if (l == 0) "Off" else "$l") }) } } },
+        confirmButton = { TextButton(onDismiss) { Text("Done") } }
+    )
+}
+
+@Composable
+private fun KaiyroRecorderDialog(state: KaiyroOsState) {
+    AlertDialog(
+        onDismissRequest = { state.recorderDialogOpen = false },
+        title = { Text("Screen Recorder") },
+        text = {
+            Column {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text("Internal Audio"); Switch(state.recordInternalAudio, { state.recordInternalAudio = it }) }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text("Microphone"); Switch(state.recordMic, { state.recordMic = it }) }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text("Show Touches"); Switch(state.recordShowTouches, { state.recordShowTouches = it }) }
+            }
+        },
+        confirmButton = { Button({ state.toggleScreenRecording() }) { Text("Start") } },
+        dismissButton = { TextButton({ state.recorderDialogOpen = false }) { Text("Cancel") } }
+    )
+}
+
+@Composable
+private fun KaiyroPartialScreenshot(state: KaiyroOsState) {
+    Box(Modifier.fillMaxSize().background(Color(0x99000000)).clickable { state.screenshotOverlayOpen = false }, contentAlignment = Alignment.Center) {
+        Column(Modifier.clip(RoundedCornerShape(24.dp)).border(2.dp, KaiyroCyan, RoundedCornerShape(24.dp)).background(Color(0x3322D3EE)).padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Rounded.Crop, contentDescription = null, tint = KaiyroCyan, modifier = Modifier.size(40.dp))
+            Text("Partial Screenshot Selected", color = Color.White)
+            Button({ state.screenshotOverlayOpen = false; state.showToast("Partial screenshot saved") }) { Text("Save") }
+        }
+    }
+}
+
+// ================================================================================================
+// 7. HOME, MULTITASKING, VOLUME, SIDEBAR & AI OVERLAY
+// ================================================================================================
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KaiyroHomeDesktop(state: KaiyroOsState) {
+    val cfg = state.config
+    var menuApp by remember { mutableStateOf<KaiyroAppItem?>(null) }
+    val isLight = cfg.wallpaperHomeId == 2
+    val labelCol = if (isLight) Color(0xFF0F172A) else Color.White
+
+    Box(Modifier.fillMaxSize()) {
+        KaiyroProceduralWallpaper(cfg.wallpaperHomeId)
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(top = 42.dp, bottom = 56.dp, start = 16.dp, end = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Column {
+                    Text(state.timeStr, fontSize = 42.sp, fontWeight = FontWeight.Bold, color = labelCol)
+                    Text("${state.dateStr} · ${cfg.spoofModel}", style = MaterialTheme.typography.labelLarge, color = labelCol.copy(alpha = 0.78f))
+                }
+                Column(
+                    modifier = Modifier.clip(RoundedCornerShape(18.dp)).background(if (isLight) Color(0xCCFFFFFF) else Color(0xB80E1422)).clickable { state.cleanRam() }.padding(horizontal = 12.dp, vertical = 10.dp),
+                    horizontalAlignment = Alignment.End
+                ) {
+                    Text("RAM ${state.usedRamGb}/${cfg.spoofRamGb}G", fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = KaiyroCyan)
+                    Text("${cfg.batteryPct}% · ${cfg.performanceProfile.cpuGhz}", fontFamily = KaiyroMonoFont, fontSize = 9.5.sp, color = labelCol.copy(alpha = 0.72f))
+                    Text("Tap to Boost", fontSize = 10.sp, color = KaiyroEmerald)
+                }
+            }
+
+            LazyVerticalGrid(columns = GridCells.Fixed(cfg.homeGridCols.coerceIn(4, 5)), modifier = Modifier.weight(1f).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(state.apps, key = { it.packageName }) { app ->
+                    Column(
+                        modifier = Modifier.clip(RoundedCornerShape(14.dp)).combinedClickable(onClick = { state.launchApp(app.packageName) }, onLongClick = { menuApp = app }).padding(vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        KaiyroAppIcon(app.packageName, cfg.iconShape, 54.dp)
+                        Text(app.name, style = MaterialTheme.typography.labelMedium, color = labelCol, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(24.dp)).background(if (isLight) Color(0xD9FFFFFF) else Color(0xC2121826)).clickable { state.launchApp(KaiyroCoreApp.SETTINGS.pkg) }.padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Rounded.Search, contentDescription = null, tint = labelCol.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+                        Text("Search KaiyroOS", style = MaterialTheme.typography.bodyMedium, color = labelCol.copy(alpha = 0.7f))
+                    }
+                    Box(Modifier.size(34.dp).kaiyroLiquidGlass(CircleShape, KaiyroViolet.copy(alpha = 0.65f)).clickable { state.aiOverlayVisible = true }, contentAlignment = Alignment.Center) {
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = "AI", tint = Color.White, modifier = Modifier.size(18.dp))
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(if (isLight) Color(0xB8FFFFFF) else Color(0xA60E1422)).padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    listOf(KaiyroCoreApp.BROWSER, KaiyroCoreApp.FILES, KaiyroCoreApp.TERMINAL, KaiyroCoreApp.SETTINGS).forEach {
+                        KaiyroAppIcon(it.pkg, cfg.iconShape, 50.dp, Modifier.clickable { state.launchApp(it.pkg) })
+                    }
+                }
+            }
+        }
+    }
+
+    menuApp?.let { app ->
+        AlertDialog(
+            onDismissRequest = { menuApp = null },
+            title = { Text(app.name) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TextButton({ menuApp = null; state.appInfoPkg = app.packageName }) { Text("App Info & Permissions") }
+                    TextButton({ menuApp = null; state.openSplit(app.packageName) }) { Text("Open in Split Screen") }
+                    TextButton({ menuApp = null; state.openFloat(app.packageName) }) { Text("Open in Floating Window") }
+                    if (!app.isSystem) TextButton({ menuApp = null; state.apps.remove(app); state.showToast("Uninstalled ${app.name}") }) { Text("Uninstall", color = KaiyroCrimson) }
+                }
+            },
+            confirmButton = { TextButton({ menuApp = null }) { Text("Close") } }
+        )
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KaiyroNavigationBar(state: KaiyroOsState, modifier: Modifier = Modifier) {
+    val cfg = state.config
+    Box(modifier = modifier.fillMaxWidth().navigationBarsPadding().height(48.dp), contentAlignment = Alignment.Center) {
+        if (cfg.navMode == KaiyroNavMode.GESTURES) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                IconButton({ state.goHome() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp)) }
+                Box(Modifier.width(136.dp).height(36.dp).combinedClickable(onClick = { state.goHome() }, onLongClick = { state.aiOverlayVisible = true }), contentAlignment = Alignment.Center) {
+                    Box(Modifier.width(124.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.85f)))
+                }
+                IconButton({ state.recentsVisible = !state.recentsVisible }) { Icon(Icons.Rounded.ViewAgenda, contentDescription = "Recents", tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp)) }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().background(Color(0xD90A0E17)).padding(horizontal = 36.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                val left = if (cfg.buttonOrder == KaiyroButtonOrder.BACK_HOME_RECENTS) Icons.AutoMirrored.Rounded.ArrowBack to { state.goHome() } else Icons.Rounded.CropSquare to { state.recentsVisible = !state.recentsVisible }
+                val right = if (cfg.buttonOrder == KaiyroButtonOrder.BACK_HOME_RECENTS) Icons.Rounded.CropSquare to { state.recentsVisible = !state.recentsVisible } else Icons.AutoMirrored.Rounded.ArrowBack to { state.goHome() }
+                IconButton(left.second) { Icon(left.first, contentDescription = null, tint = Color.White) }
+                Box(Modifier.size(48.dp).combinedClickable(onClick = { state.goHome() }, onLongClick = { state.aiOverlayVisible = true }), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.RadioButtonUnchecked, contentDescription = "Home", tint = Color.White)
+                }
+                IconButton(right.second) { Icon(right.first, contentDescription = null, tint = Color.White) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroRecentsOverlay(state: KaiyroOsState) {
+    Column(Modifier.fillMaxSize().background(Color(0xE8070A12)).statusBarsPadding().navigationBarsPadding().padding(20.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Column {
+                Text("Recent Tasks", style = MaterialTheme.typography.headlineMedium, color = Color.White)
+                Text("RAM: ${state.usedRamGb} GB / ${state.config.spoofRamGb} GB", fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = KaiyroCyan)
+            }
+            IconButton({ state.recentsVisible = false }) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = Color.White) }
+        }
+        LazyRow(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            items(state.recentApps, key = { it }) { pkg ->
+                val app = state.apps.firstOrNull { it.packageName == pkg }
+                Column(
+                    modifier = Modifier.width(220.dp).height(320.dp).clip(RoundedCornerShape(24.dp)).background(KaiyroObsidianElevated).border(1.dp, if (app?.isLockedInRam == true) KaiyroAmber else Color.White.copy(alpha = 0.14f), RoundedCornerShape(24.dp)).clickable { state.launchApp(pkg) }.padding(14.dp),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(app?.name ?: pkg, color = Color.White, maxLines = 1)
+                        IconButton({ state.recentApps.remove(pkg) }) { Icon(Icons.Rounded.Close, contentDescription = null, tint = Color.White) }
+                    }
+                    KaiyroAppIcon(pkg, size = 68.dp)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        IconButton({ state.openSplit(pkg) }) { Icon(Icons.Rounded.Splitscreen, contentDescription = "Split", tint = KaiyroCyan) }
+                        IconButton({ state.openFloat(pkg) }) { Icon(Icons.Rounded.PictureInPictureAlt, contentDescription = "Float", tint = KaiyroSapphire) }
+                    }
+                }
+            }
+        }
+        Button({ state.recentApps.clear(); state.activeAppPkg = null; state.cleanRam(); state.recentsVisible = false }, modifier = Modifier.fillMaxWidth()) { Text("Close All Tasks") }
+    }
+}
+
+@Composable
+private fun KaiyroFloatingWindowCard(
+    window: KaiyroFloatingWindow,
+    onMove: (Float, Float) -> Unit,
+    onResize: (Float, Float) -> Unit,
+    onToggleMinimize: () -> Unit,
+    onMaximize: () -> Unit,
+    onClose: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    if (window.minimizedToBubble) {
+        Box(
+            modifier = Modifier.offset { IntOffset(window.offsetX.roundToInt(), window.offsetY.roundToInt()) }
+                .pointerInput(window.packageName) { detectDragGestures { c, d -> c.consume(); onMove(d.x, d.y) } }
+                .size(56.dp).clip(CircleShape).background(Color(0xE60F172A)).border(2.dp, KaiyroCyan, CircleShape).clickable(onClick = onToggleMinimize),
+            contentAlignment = Alignment.Center
+        ) { KaiyroAppIcon(window.packageName, size = 38.dp) }
+        return
+    }
+    Column(
+        modifier = Modifier.offset { IntOffset(window.offsetX.roundToInt(), window.offsetY.roundToInt()) }.width(window.widthDp.dp).height(window.heightDp.dp).clip(RoundedCornerShape(22.dp)).background(MaterialTheme.colorScheme.surface).border(1.5.dp, KaiyroCyan.copy(alpha = 0.65f), RoundedCornerShape(22.dp))
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(42.dp).background(Color(0xFF0E1525)).pointerInput(window.packageName) { detectDragGestures { c, d -> c.consume(); onMove(d.x, d.y) } }.padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(window.title, color = Color.White, style = MaterialTheme.typography.labelLarge)
+            Row {
+                IconButton(onToggleMinimize) { Icon(Icons.Rounded.Minimize, contentDescription = null, tint = KaiyroAmber, modifier = Modifier.size(16.dp)) }
+                IconButton(onMaximize) { Icon(Icons.Rounded.OpenInFull, contentDescription = null, tint = KaiyroEmerald, modifier = Modifier.size(16.dp)) }
+                IconButton(onClose) { Icon(Icons.Rounded.Close, contentDescription = null, tint = KaiyroCrimson, modifier = Modifier.size(16.dp)) }
+            }
+        }
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            content()
+            Box(Modifier.align(Alignment.BottomEnd).size(26.dp).pointerInput(window.packageName) { detectDragGestures { c, d -> c.consume(); onResize(d.x / 3f, d.y / 3f) } }, contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.DragHandle, contentDescription = "Resize", tint = KaiyroCyan, modifier = Modifier.size(16.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroVolumePanel(state: KaiyroOsState) {
+    val cfg = state.config
+    Box(Modifier.fillMaxSize().clickable { state.volumeVisible = false; state.volumeExpanded = false }, contentAlignment = Alignment.CenterEnd) {
+        Column(
+            modifier = Modifier.padding(end = 12.dp).width(if (state.volumeExpanded) 270.dp else 72.dp).clip(RoundedCornerShape(26.dp)).background(if (cfg.isDarkMode) Color(0xF0101624) else Color(0xF5FFFFFF)).border(1.dp, cfg.accent.primary.copy(alpha = 0.25f), RoundedCornerShape(26.dp)).clickable(enabled = false) {}.padding(12.dp).verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (!state.volumeExpanded) {
+                IconButton({ state.volumeExpanded = true }) { Icon(Icons.Rounded.Tune, contentDescription = "Expand", tint = cfg.accent.primary) }
+                Slider(cfg.volMedia, { state.updateConfig { copy(volMedia = it) } }, modifier = Modifier.width(44.dp))
+                Text("${(cfg.volMedia * 100).toInt()}", fontFamily = KaiyroMonoFont, fontSize = 11.sp)
+            } else {
+                Text("Sound Assistant", style = MaterialTheme.typography.titleMedium)
+                KaiyroVolSlider("Media", cfg.volMedia) { state.updateConfig { copy(volMedia = it) } }
+                KaiyroVolSlider("Ring", cfg.volRing) { state.updateConfig { copy(volRing = it) } }
+                KaiyroVolSlider("System", cfg.volSystem) { state.updateConfig { copy(volSystem = it) } }
+                KaiyroVolSlider("AI Voice", cfg.volAiVoice) { state.updateConfig { copy(volAiVoice = it) } }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text("Live Caption"); Switch(cfg.liveCaptionEnabled, { state.updateConfig { copy(liveCaptionEnabled = it) } })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroVolSlider(label: String, v: Float, onChange: (Float) -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text(label, fontSize = 12.sp); Text("${(v * 100).toInt()}%", fontFamily = KaiyroMonoFont, fontSize = 10.sp) }
+        Slider(v, onChange, modifier = Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun KaiyroSmartSidebar(state: KaiyroOsState) {
+    var showClip by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf("") }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
+        if (!state.sidebarOpen) {
+            Box(Modifier.offset(y = (-70).dp).width(8.dp).height(68.dp).clip(RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)).background(Color.White.copy(alpha = 0.55f)).clickable { state.sidebarOpen = true })
+        } else {
+            Box(Modifier.fillMaxSize().background(Color(0x55000000)).clickable { state.sidebarOpen = false })
+            Column(Modifier.width(if (showClip) 268.dp else 112.dp).fillMaxHeight(0.68f).padding(end = 8.dp).clip(RoundedCornerShape(26.dp)).background(Color(0xF00D1320)).border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(26.dp)).clickable(enabled = false) {}.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (showClip) "Clipboard" else "Sidebar", color = Color.White, fontSize = 12.sp)
+                    IconButton({ state.sidebarOpen = false }) { Icon(Icons.Rounded.Close, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp)) }
+                }
+                if (!showClip) {
+                    SidebarChip(Icons.Rounded.Screenshot, "Capture") { state.triggerScreenshot(false) }
+                    SidebarChip(Icons.Rounded.Calculate, "Calc") { state.openFloat(KaiyroCoreApp.CALCULATOR.pkg) }
+                    SidebarChip(Icons.Rounded.Terminal, "Term") { state.openFloat(KaiyroCoreApp.TERMINAL.pkg) }
+                    SidebarChip(Icons.Rounded.ContentPaste, "Clipboard") { showClip = true }
+                } else {
+                    TextButton({ showClip = false }) { Text("<- Tools", fontSize = 11.sp) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        OutlinedTextField(draft, { draft = it }, placeholder = { Text("Add...", fontSize = 11.sp) }, modifier = Modifier.weight(1f), singleLine = true)
+                        IconButton({ state.copyClipboard(draft); draft = "" }) { Icon(Icons.Rounded.AddBox, contentDescription = null, tint = KaiyroCyan) }
+                    }
+                    LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(state.clipboard, key = { it.id }) { c ->
+                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Color(0xFF172133)).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(c.text, color = Color.White, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 2)
+                                IconButton({ state.clipboard.remove(c) }) { Icon(Icons.Rounded.Delete, contentDescription = null, tint = KaiyroCrimson, modifier = Modifier.size(15.dp)) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SidebarChip(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFF172033)).clickable(onClick = onClick).padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(icon, contentDescription = label, tint = KaiyroCyan, modifier = Modifier.size(18.dp))
+        Text(label, fontSize = 10.sp, color = Color.White)
+    }
+}
+
+@Composable
+private fun KaiyroAiOverlay(state: KaiyroOsState) {
+    var query by remember { mutableStateOf("") }
+    val phase by rememberInfiniteTransition(label = "aura").animateFloat(0f, 1f, infiniteRepeatable(tween(2200), RepeatMode.Reverse), label = "a")
+    Box(Modifier.fillMaxSize()) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawRoundRect(Brush.sweepGradient(listOf(KaiyroCyan, KaiyroViolet, KaiyroSapphire, Color(0xFFEC4899), KaiyroCyan)), cornerRadius = CornerRadius(44f, 44f), style = Stroke(16f + phase * 10f), alpha = 0.75f)
+            if (state.circleSearchActive) drawRoundRect(KaiyroCyan, topLeft = Offset(size.width * 0.14f, size.height * 0.22f), size = Size(size.width * 0.72f, size.height * 0.34f), cornerRadius = CornerRadius(28f, 28f), style = Stroke(4f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f))))
+        }
+        Box(Modifier.fillMaxSize().background(Color(0x6606080F)).clickable { state.aiOverlayVisible = false })
+        Column(
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().widthIn(max = 520.dp).navigationBarsPadding().imePadding().padding(16.dp).clip(RoundedCornerShape(28.dp)).background(Color(0xF20D1320)).border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(28.dp)).clickable(enabled = false) {}.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Box(Modifier.size(38.dp).kaiyroLiquidGlass(CircleShape, KaiyroViolet.copy(alpha = 0.6f), 0.5f), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp)) }
+                    Column { Text("Kaiyro Assistant", color = Color.White, style = MaterialTheme.typography.titleMedium); Text("Standalone OS command engine", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp) }
+                }
+                Row {
+                    FilterChip(state.circleSearchActive, { state.circleSearchActive = !state.circleSearchActive }, { Text("Circle", fontSize = 11.sp) })
+                    IconButton({ state.aiOverlayVisible = false }) { Icon(Icons.Rounded.Close, contentDescription = null, tint = Color.White) }
+                }
+            }
+            state.aiReplyText?.let { reply ->
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFF162033)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(reply, color = Color.White, style = MaterialTheme.typography.bodySmall)
+                    if (state.aiExecutedBadges.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        state.aiExecutedBadges.forEach { Text(it, fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = KaiyroEmerald) }
+                    }
+                }
+            }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("Gaming Mode", "Clear RAM", "Dark Mode Off", "Flash L5", "Start 1 min timer", "Open Terminal").forEach { c -> AssistChip({ state.runLocalAiCommand(c) }, { Text(c, fontSize = 10.5.sp) }) }
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(query, { query = it }, placeholder = { Text("Run OS command...") }, singleLine = true, modifier = Modifier.weight(1f), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White))
+                Box(Modifier.size(48.dp).kaiyroLiquidGlass(CircleShape, KaiyroSapphire.copy(alpha = 0.85f)).clickable { state.runLocalAiCommand(query); query = "" }, contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.ArrowUpward, contentDescription = "Run", tint = Color.White)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroRootModal(request: KaiyroRootPrompt) {
+    AlertDialog(
+        onDismissRequest = { request.onDecision("DENIED") },
+        icon = { Icon(Icons.Rounded.Security, contentDescription = null, tint = KaiyroRootAmber) },
+        title = { Text("Superuser Request") },
+        text = { Text("${request.appName} requests uid=0:\n$ ${request.command}", fontFamily = KaiyroMonoFont, fontSize = 12.sp) },
+        confirmButton = { Row { TextButton({ request.onDecision("ONCE") }) { Text("Once") }; Button({ request.onDecision("GRANTED") }) { Text("Grant") } } },
+        dismissButton = { TextButton({ request.onDecision("DENIED") }) { Text("Deny", color = KaiyroCrimson) } }
+    )
+}
+
+@Composable
+private fun KaiyroApkInstallerModal(file: KaiyroFileItem, onInstall: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Rounded.InstallMobile, contentDescription = null, tint = KaiyroCyan) },
+        title = { Text("Virtual Package Installer") },
+        text = { Text("${file.name}\nTarget: /virtual/data/app (Isolated Sandbox)", fontFamily = KaiyroMonoFont, fontSize = 11.sp) },
+        confirmButton = { Button(onInstall) { Text("Install") } },
+        dismissButton = { TextButton(onDismiss) { Text("Cancel") } }
+    )
+}
+
+// ================================================================================================
+// 8. ALL BUILT-IN CORE SYSTEM APPS
+// ================================================================================================
+
+@Composable
+private fun KaiyroRenderApp(pkg: String, state: KaiyroOsState, isFloating: Boolean) {
+    when (pkg) {
+        KaiyroCoreApp.SETTINGS.pkg -> KaiyroSettingsApp(state)
+        KaiyroCoreApp.FILES.pkg -> KaiyroFilesApp(state)
+        KaiyroCoreApp.BROWSER.pkg -> KaiyroBrowserApp(state)
+        KaiyroCoreApp.TERMINAL.pkg -> KaiyroTerminalApp(state)
+        KaiyroCoreApp.ROOT_MANAGER.pkg -> KaiyroRootManagerApp(state)
+        KaiyroCoreApp.CLOCK.pkg -> KaiyroClockApp(state)
+        KaiyroCoreApp.CALCULATOR.pkg -> KaiyroCalculatorApp(isFloating) { state.goHome() }
+        KaiyroCoreApp.NOTES.pkg -> KaiyroNotesApp(state, isFloating)
+        KaiyroCoreApp.GALLERY.pkg -> KaiyroGalleryApp(state)
+        KaiyroCoreApp.CAMERA.pkg -> KaiyroCameraApp(state)
+        KaiyroCoreApp.APP_STORE.pkg -> KaiyroStoreApp(state)
+        else -> Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Text(state.apps.firstOrNull { it.packageName == pkg }?.name ?: pkg, style = MaterialTheme.typography.headlineLarge)
+                Spacer(Modifier.height(10.dp))
+                Text("Isolated inside /virtual/data/app/$pkg", fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = KaiyroCyan)
+                Spacer(Modifier.height(18.dp))
+                Button({ state.goHome() }) { Text("Home") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroSettingsApp(state: KaiyroOsState) {
+    val cfg = state.config
+    var route by remember { mutableStateOf("main") }
+    var search by remember { mutableStateOf("") }
+    LaunchedEffect(state.settingsDeepRoute) { state.settingsDeepRoute?.let { route = it; state.settingsDeepRoute = null } }
+    BackHandler(enabled = route != "main") { route = "main" }
+
+    val items = buildList {
+        add(Triple("display", "Display", "Dark mode, 120Hz, Eye Comfort, AOD") to Icons.Rounded.Brightness6)
+        add(Triple("custom", "Customization Lab", "Liquid Glass, icons, grid, status bar") to Icons.Rounded.Palette)
+        add(Triple("lock", "Lock Screen Editor", "Depth clock style, wallpaper, PIN") to Icons.Rounded.Lock)
+        add(Triple("routines", "Modes & Routines", "IF-THEN automation rules") to Icons.Rounded.AutoMode)
+        add(Triple("care", "Battery & Device Care", "RAM booster, charging sim") to Icons.Rounded.BatteryChargingFull)
+        add(Triple("nav", "Navigation & Gestures", "Gestures pill, 3-button, sidebar") to Icons.Rounded.Gesture)
+        add(Triple("root", "Virtual Root & Security", "Systemless su & modules") to Icons.Rounded.Security)
+        add(Triple("about", "About Virtual Phone", "Spoofer & 7x tap Build Number") to Icons.Rounded.PhoneAndroid)
+        if (cfg.devOptionsUnlocked) add(Triple("dev", "Developer Options", "Anim scale, taps, FPS HUD, bounds") to Icons.Rounded.DeveloperMode)
+    }.filter { search.isBlank() || it.first.second.contains(search, true) || it.first.third.contains(search, true) }
+
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (route != "main") IconButton({ route = "main" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back") }
+                    Text(if (route == "main") "Settings" else items.firstOrNull { it.first.first == route }?.first?.second ?: "Settings", style = MaterialTheme.typography.headlineMedium)
+                }
+                IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = "Close") }
+            }
+            if (route == "main") {
+                OutlinedTextField(search, { search = it }, placeholder = { Text("Search settings...") }, leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) }, singleLine = true, shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
+                LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(items) { (meta, ic) ->
+                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface).clickable { route = meta.first }.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Icon(ic, contentDescription = meta.second, tint = cfg.accent.primary)
+                            Column(Modifier.weight(1f)) { Text(meta.second, style = MaterialTheme.typography.titleMedium); Text(meta.third, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            Icon(Icons.Rounded.ChevronRight, contentDescription = null)
+                        }
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    when (route) {
+                        "display" -> {
+                            KaiyroToggle("Dark Mode", cfg.isDarkMode) { state.updateConfig { copy(isDarkMode = it) } }
+                            KaiyroToggle("Extra Dim", cfg.extraDim) { state.updateConfig { copy(extraDim = it) } }
+                            KaiyroToggle("Eye Comfort Shield", cfg.eyeComfortEnabled) { state.updateConfig { copy(eyeComfortEnabled = it) } }
+                            KaiyroToggle("Reading / Grayscale", cfg.readingGrayscale) { state.updateConfig { copy(readingGrayscale = it) } }
+                            KaiyroToggle("Always-On Display", cfg.aodEnabled) { state.updateConfig { copy(aodEnabled = it) } }
+                            KaiyroToggle("Edge Lighting", cfg.edgeLightingEnabled) { state.updateConfig { copy(edgeLightingEnabled = it) } }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(60, 90, 120).forEach { hz -> FilterChip(cfg.refreshRateHz == hz, { state.updateConfig { copy(refreshRateHz = hz) } }, { Text("$hz Hz") }) } }
+                        }
+                        "custom" -> {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                KaiyroAccent.entries.forEach { a -> Box(Modifier.size(36.dp).clip(CircleShape).background(a.primary).border(if (cfg.accent == a) 3.dp else 0.dp, Color.White, CircleShape).clickable { state.updateConfig { copy(accent = a) } }) }
+                            }
+                            KaiyroToggle("Selective Liquid Glass", cfg.liquidGlassEnabled) { state.updateConfig { copy(liquidGlassEnabled = it) } }
+                            KaiyroToggle("Show Clock Seconds", cfg.showSeconds) { state.updateConfig { copy(showSeconds = it) } }
+                            KaiyroToggle("Live Network Speed", cfg.showNetworkSpeed) { state.updateConfig { copy(showNetworkSpeed = it) } }
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { KaiyroIconShape.entries.forEach { s -> FilterChip(cfg.iconShape == s, { state.updateConfig { copy(iconShape = s) } }, { Text(s.label, fontSize = 11.sp) }) } }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0 to "Dark Silk", 1 to "Ridge", 2 to "Light").forEach { (id, lbl) -> FilterChip(cfg.wallpaperHomeId == id, { state.updateConfig { copy(wallpaperHomeId = id) } }, { Text(lbl) }) } }
+                        }
+                        "lock" -> {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { KaiyroClockStyle.entries.forEach { s -> FilterChip(cfg.lockClockStyle == s, { state.updateConfig { copy(lockClockStyle = s) } }, { Text(s.label, fontSize = 11.sp) }) } }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(1 to "Ridge", 0 to "Silk", 2 to "Light").forEach { (id, lbl) -> FilterChip(cfg.wallpaperLockId == id, { state.updateConfig { copy(wallpaperLockId = id) } }, { Text(lbl) }) } }
+                        }
+                        "routines" -> state.routines.forEachIndexed { idx, r ->
+                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                Column(Modifier.weight(1f)) { Text(r.name, style = MaterialTheme.typography.titleMedium); Text("IF ${r.triggerLabel} -> ${r.actionLabel}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                Switch(r.enabled, { state.routines[idx] = r.copy(enabled = it) })
+                            }
+                        }
+                        "care" -> {
+                            Text("Battery: ${cfg.batteryPct}% (${if (cfg.isCharging) "Charging ${cfg.chargingWatts}W" else "Discharging"})", style = MaterialTheme.typography.titleLarge, color = KaiyroEmerald)
+                            FilterChip(cfg.isCharging, { state.updateConfig { copy(isCharging = !isCharging) } }, { Text(if (cfg.isCharging) "Unplug" else "Simulate 67W Charge") })
+                            Button({ state.cleanRam() }, modifier = Modifier.fillMaxWidth()) { Text("Boost RAM (${state.usedRamGb}/${cfg.spoofRamGb} GB)") }
+                        }
+                        "nav" -> {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(cfg.navMode == KaiyroNavMode.GESTURES, { state.updateConfig { copy(navMode = KaiyroNavMode.GESTURES) } }, { Text("Gestures") })
+                                FilterChip(cfg.navMode == KaiyroNavMode.THREE_BUTTON, { state.updateConfig { copy(navMode = KaiyroNavMode.THREE_BUTTON) } }, { Text("3-Button") })
+                            }
+                            KaiyroToggle("Smart Sidebar", cfg.smartSidebarEnabled) { state.updateConfig { copy(smartSidebarEnabled = it) } }
+                        }
+                        "root" -> {
+                            KaiyroToggle("Master Systemless Root", cfg.rootEnabled) { state.updateConfig { copy(rootEnabled = it) } }
+                            Button({ state.launchApp(KaiyroCoreApp.ROOT_MANAGER.pkg) }, modifier = Modifier.fillMaxWidth()) { Text("Open Superuser Manager") }
+                        }
+                        "about" -> {
+                            var model by remember(cfg.spoofModel) { mutableStateOf(cfg.spoofModel) }
+                            var imei by remember(cfg.spoofImei) { mutableStateOf(cfg.spoofImei) }
+                            OutlinedTextField(model, { model = it }, label = { Text("Spoofed Model") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(imei, { imei = it }, label = { Text("Spoofed IMEI") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            Button({ state.updateConfig { copy(spoofModel = model, spoofImei = imei) }; state.showToast("Spoofed identity updated") }, modifier = Modifier.fillMaxWidth()) { Text("Apply Device Spoofer") }
+                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).clickable { state.tapBuildNumber() }.padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                Column { Text("Build Number", style = MaterialTheme.typography.titleMedium); Text(if (cfg.devOptionsUnlocked) "Developer Options Unlocked" else "Tap 7x (${cfg.buildTapCount}/7)", fontSize = 11.sp, color = KaiyroCyan) }
+                                Icon(Icons.Rounded.Code, contentDescription = null)
+                            }
+                        }
+                        "dev" -> {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0.5f, 1.0f, 2.0f).forEach { s -> FilterChip(cfg.animationScale == s, { state.updateConfig { copy(animationScale = s) } }, { Text("${s}x Anim") }) } }
+                            KaiyroToggle("Show Taps", cfg.showTaps) { state.updateConfig { copy(showTaps = it) } }
+                            KaiyroToggle("FPS Counter HUD", cfg.showFpsHud) { state.updateConfig { copy(showFpsHud = it) } }
+                            KaiyroToggle("Layout Bounds Grid", cfg.showLayoutBounds) { state.updateConfig { copy(showLayoutBounds = it) } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).clickable { onChange(!checked) }.padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = MaterialTheme.typography.titleMedium); Switch(checked, onChange)
+    }
+}
+
+@Composable
+private fun KaiyroFilesApp(state: KaiyroOsState) {
+    var path by remember { mutableStateOf("/virtual/sdcard") }
+    var viewFile by remember { mutableStateOf<KaiyroFileItem?>(null) }
+    val restricted = path.startsWith("/virtual/system") && !state.config.rootEnabled
+    val children = state.files.filter { it.parentPath == path }
+
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Column { Text("Virtual Files", style = MaterialTheme.typography.titleLarge); Text(path, fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = KaiyroCyan) }
+                Row {
+                    IconButton({ state.files.add(KaiyroFileItem(state.nextId(), path, "note_${state.files.size}.txt", false, 128L, "Created in KaiyroOS")) }) { Icon(Icons.Rounded.CreateNewFolder, contentDescription = "New") }
+                    IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = "Close") }
+                }
+            }
+            Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FilterChip(path.startsWith("/virtual/sdcard"), { path = "/virtual/sdcard" }, { Text("sdcard", fontSize = 11.sp) })
+                FilterChip(path == "/virtual/sdcard/Download", { path = "/virtual/sdcard/Download" }, { Text("Download", fontSize = 11.sp) })
+                FilterChip(path.startsWith("/virtual/system"), { path = "/virtual/system" }, { Text("system", fontSize = 11.sp) })
+            }
+            if (restricted) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { Text("Root required to browse /virtual/system", color = KaiyroRootAmber) }
+            else LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(children, key = { it.id }) { f ->
+                    val isApk = f.name.endsWith(".apk", true)
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).clickable {
+                        when { f.isDirectory -> path = "$path/${f.name}"; isApk -> state.pendingApkInstall = f; else -> viewFile = f }
+                    }.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(if (f.isDirectory) Icons.Rounded.Folder else if (isApk) Icons.Rounded.Android else Icons.Rounded.Description, contentDescription = null, tint = if (f.isDirectory) KaiyroAmber else KaiyroEmerald)
+                        Text(f.name, modifier = Modifier.weight(1f))
+                        IconButton({ state.files.remove(f) }) { Icon(Icons.Rounded.DeleteOutline, contentDescription = null, tint = KaiyroCrimson) }
+                    }
+                }
+            }
+        }
+    }
+    viewFile?.let { f -> AlertDialog(onDismissRequest = { viewFile = null }, title = { Text(f.name) }, text = { Text(f.content, fontFamily = KaiyroMonoFont, fontSize = 11.sp) }, confirmButton = { TextButton({ viewFile = null }) { Text("Close") } }) }
+}
+
+@Composable
+private fun KaiyroBrowserApp(state: KaiyroOsState) {
+    val active = state.browserTabs.firstOrNull { it.id == state.activeBrowserTabId } ?: state.browserTabs.first()
+    var url by remember(active.url) { mutableStateOf(active.url) }
+    val catalog = listOf(Triple("PixelLab Mini", "com.sandbox.pixellab", 14.6f), Triple("NetPulse Analyzer", "com.sandbox.netpulse", 8.9f), Triple("WavePlayer HiFi", "com.sandbox.waveplayer", 19.2f))
+
+    Surface(Modifier.fillMaxSize(), color = if (active.isPrivate) Color(0xFF161124) else MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                OutlinedTextField(url, { url = it }, singleLine = true, modifier = Modifier.weight(1f))
+                IconButton({ val id = "t_${UUID.randomUUID().toString().take(4)}"; state.browserTabs.add(KaiyroBrowserTab(id, "kaiyro://new", "Tab")); state.activeBrowserTabId = id }) { Icon(Icons.Rounded.AddBox, contentDescription = "New Tab") }
+                IconButton({ val id = "p_${UUID.randomUUID().toString().take(4)}"; state.browserTabs.add(KaiyroBrowserTab(id, "kaiyro://private", "Private", true)); state.activeBrowserTabId = id }) { Icon(Icons.Rounded.VisibilityOff, contentDescription = "Private", tint = KaiyroViolet) }
+                IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = "Close") }
+            }
+            LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(state.browserTabs, key = { it.id }) { t -> FilterChip(t.id == active.id, { state.activeBrowserTabId = t.id }, { Text(if (t.isPrivate) "🕶 ${t.title}" else t.title, fontSize = 11.sp) }) }
+            }
+            state.downloadProgress?.let { dl -> LinearProgressIndicator(progress = { dl.progress }, modifier = Modifier.fillMaxWidth().padding(12.dp), color = KaiyroCyan) }
+            LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(catalog) { (name, pkg, mb) ->
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(Icons.Rounded.Android, contentDescription = null, tint = KaiyroEmerald)
+                        Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleMedium); Text("$pkg · $mb MB", fontFamily = KaiyroMonoFont, fontSize = 10.sp) }
+                        Button({ state.downloadApk(name, pkg, "2.0.0", mb) }) { Text("Get APK", fontSize = 11.sp) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroTerminalApp(state: KaiyroOsState) {
+    var cwd by remember { mutableStateOf("/virtual/sdcard") }
+    var isRoot by remember { mutableStateOf(false) }
+    var input by remember { mutableStateOf("") }
+    val lines = remember { mutableStateListOf("KaiyroOS Shell v2.9.1 — try 'help', 'neofetch', 'ls', 'su'") }
+
+    fun exec(raw: String) {
+        val cmd = raw.trim(); if (cmd.isEmpty()) return
+        lines.add("kaiyro:$cwd ${if (isRoot) "#" else "$"} $cmd")
+        when (cmd.substringBefore(" ")) {
+            "help" -> lines.add("Commands: help, ls, cd, pwd, su, uname, getprop, neofetch, pm, clear, exit")
+            "pwd" -> lines.add(cwd)
+            "clear" -> lines.clear()
+            "uname" -> lines.add("Linux kaiyro-virtual 6.6.48-gki aarch64 Android")
+            "getprop" -> lines.addAll(listOf("[ro.product.model]: [${state.config.spoofModel}]", "[persist.sys.imei]: [${state.config.spoofImei}]"))
+            "neofetch" -> lines.addAll(listOf("OS: KaiyroOS ${state.config.spoofAndroidVersion}", "RAM: ${state.usedRamGb}/${state.config.spoofRamGb} GB", "CPU: ${state.config.performanceProfile.cpuGhz}"))
+            "ls" -> lines.add(state.files.filter { it.parentPath == cwd }.joinToString("  ") { if (it.isDirectory) "${it.name}/" else it.name }.ifBlank { "(empty)" })
+            "su" -> state.requestRoot(KaiyroCoreApp.TERMINAL.pkg, "Terminal", "su -c /bin/sh") { d -> if (d != "DENIED") { isRoot = true; lines.add("Root shell active (#)") } else lines.add("Permission denied") }
+            "pm" -> state.apps.forEach { lines.add("package:${it.packageName}") }
+            "exit" -> if (isRoot) isRoot = false else state.goHome()
+            else -> lines.add("sh: $cmd: not found")
+        }
+    }
+
+    Column(Modifier.fillMaxSize().background(Color(0xFF06090C)).statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+        Row(Modifier.fillMaxWidth().background(Color(0xFF0D131A)).padding(10.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text(if (isRoot) "root@kaiyro:#" else "kaiyro@sandbox:$", fontFamily = KaiyroMonoFont, fontSize = 12.sp, color = if (isRoot) KaiyroAmber else KaiyroEmerald)
+            IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = Color.White) }
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("neofetch", "ls", "su", "getprop", "pm", "clear").forEach { c -> AssistChip({ exec(c) }, { Text(c, fontFamily = KaiyroMonoFont, fontSize = 10.sp) }) }
+        }
+        LazyColumn(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            items(lines) { l -> Text(l, fontFamily = KaiyroMonoFont, fontSize = 11.5.sp, color = if (l.contains("# ")) KaiyroAmber else Color(0xFFD5F5E3)) }
+        }
+        Row(Modifier.fillMaxWidth().background(Color(0xFF0D131A)).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(input, { input = it }, placeholder = { Text("command...", fontFamily = KaiyroMonoFont) }, textStyle = LocalTextStyle.current.copy(color = Color.White, fontFamily = KaiyroMonoFont), singleLine = true, modifier = Modifier.weight(1f))
+            IconButton({ exec(input); input = "" }) { Icon(Icons.Rounded.Send, contentDescription = "Run", tint = KaiyroEmerald) }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroRootManagerApp(state: KaiyroOsState) {
+    var tab by remember { mutableIntStateOf(0) }
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text("KaiyroRoot Manager", style = MaterialTheme.typography.titleLarge)
+                IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = "Close") }
+            }
+            TabRow(tab) {
+                Tab(tab == 0, { tab = 0 }, text = { Text("Status") })
+                Tab(tab == 1, { tab = 1 }, text = { Text("Modules") })
+                Tab(tab == 2, { tab = 2 }, text = { Text("Logs") })
+            }
+            when (tab) {
+                0 -> Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    KaiyroToggle("Systemless Root Active", state.config.rootEnabled) { state.updateConfig { copy(rootEnabled = it) } }
+                    Button({ state.requestRoot(KaiyroCoreApp.ROOT_MANAGER.pkg, "Superuser", "su -c id") { state.showToast("Root $it") } }, modifier = Modifier.fillMaxWidth()) { Text("Test Superuser Prompt") }
+                }
+                1 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(state.rootModules, key = { it.id }) { m ->
+                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) { Text("${m.name} ${m.version}", style = MaterialTheme.typography.titleMedium); Text(m.description, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            Switch(m.enabled, { en -> val i = state.rootModules.indexOfFirst { it.id == m.id }; if (i >= 0) state.rootModules[i] = m.copy(enabled = en) })
+                        }
+                    }
+                }
+                2 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(state.rootLogs, key = { it.id }) { l ->
+                        Text("${l.appName} [${l.action}] $ ${l.command}", fontFamily = KaiyroMonoFont, fontSize = 11.sp, color = if (l.action == "DENIED") KaiyroCrimson else KaiyroEmerald)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroClockApp(state: KaiyroOsState) {
+    var tab by remember { mutableIntStateOf(0) }
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text("Clock", style = MaterialTheme.typography.headlineMedium); IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = null) }
+            }
+            TabRow(tab) { listOf("Alarm", "World", "Stopwatch", "Timer").forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t, fontSize = 11.sp) }) } }
+            when (tab) {
+                0 -> Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button({ state.alarms.add(KaiyroAlarm(state.nextId(), 6, 45, "Alarm", "Daily")) }) { Icon(Icons.Rounded.AddAlarm, null); Spacer(Modifier.width(6.dp)); Text("Add 06:45") }
+                    state.alarms.forEachIndexed { i, a -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text("%02d:%02d  %s".format(a.hour, a.minute, a.label), fontSize = 20.sp); Switch(a.enabled, { state.alarms[i] = a.copy(enabled = it) }) } }
+                }
+                1 -> Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    listOf("San Francisco" to "America/Los_Angeles", "London" to "Europe/London", "Tokyo" to "Asia/Tokyo").forEach { (c, z) ->
+                        val sdf = SimpleDateFormat("HH:mm", Locale.getDefault()).apply { timeZone = TimeZone.getTimeZone(z) }
+                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) { Text(c); Text(sdf.format(Date()), fontFamily = KaiyroMonoFont, color = KaiyroCyan) }
+                    }
+                }
+                2 -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Text(formatMmSs(state.stopwatchSec), fontFamily = KaiyroMonoFont, fontSize = 54.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { Button({ state.stopwatchRunning = !state.stopwatchRunning }) { Text(if (state.stopwatchRunning) "Pause" else "Start") }; OutlinedButton({ state.stopwatchRunning = false; state.stopwatchSec = 0 }) { Text("Reset") } }
+                }
+                3 -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Text(formatMmSs(state.timerRemainingSec), fontFamily = KaiyroMonoFont, fontSize = 54.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(30 to "30s", 60 to "1m", 180 to "3m").forEach { (s, l) -> AssistChip({ state.timerRemainingSec = s; state.timerRunning = true }, { Text(l) }) } }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroCalculatorApp(isFloating: Boolean, onExit: () -> Unit) {
+    var display by remember { mutableStateOf("0") }
+    var stored by remember { mutableStateOf<Double?>(null) }
+    var op by remember { mutableStateOf<String?>(null) }
+    var clearNext by remember { mutableStateOf(false) }
+
+    fun press(k: String) {
+        when (k) {
+            "C" -> { display = "0"; stored = null; op = null; clearNext = false }
+            "√" -> { display = sqrt((display.toDoubleOrNull() ?: 0.0).coerceAtLeast(0.0)).toString().take(10); clearNext = true }
+            "+", "−", "×", "÷" -> { stored = display.toDoubleOrNull() ?: 0.0; op = k; clearNext = true }
+            "=" -> {
+                val a = stored; val o = op
+                if (a != null && o != null) {
+                    val b = display.toDoubleOrNull() ?: 0.0
+                    val res = when (o) { "+" -> a + b; "−" -> a - b; "×" -> a * b; "÷" -> if (b != 0.0) a / b else 0.0; else -> b }
+                    display = if (res % 1.0 == 0.0 && abs(res) < 1e12) res.toLong().toString() else String.format(Locale.US, "%.4f", res).trimEnd('0').trimEnd('.')
+                    stored = null; op = null; clearNext = true
+                }
+            }
+            else -> { if (display == "0" || clearNext) { display = k; clearNext = false } else if (display.length < 12) display += k }
+        }
+    }
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().then(if (!isFloating) Modifier.statusBarsPadding().padding(top = 34.dp, bottom = 52.dp) else Modifier.padding(6.dp)).padding(horizontal = 10.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            if (!isFloating) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("Calculator", style = MaterialTheme.typography.titleLarge); IconButton(onExit) { Icon(Icons.Rounded.Close, null) } }
+            Text(display, fontFamily = KaiyroMonoFont, fontSize = if (isFloating) 30.sp else 46.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(listOf("C", "√", "÷", "×"), listOf("7", "8", "9", "−"), listOf("4", "5", "6", "+"), listOf("1", "2", "3", "="), listOf("0", ".")).forEach { r ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        r.forEach { k ->
+                            val isO = k in listOf("÷", "×", "−", "+", "=")
+                            Box(Modifier.weight(1f).height(if (isFloating) 38.dp else 54.dp).clip(RoundedCornerShape(14.dp)).background(if (isO) Color(0xFFF97316) else MaterialTheme.colorScheme.surface).clickable { press(k) }, contentAlignment = Alignment.Center) { Text(k, color = if (isO) Color.White else MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroNotesApp(state: KaiyroOsState, isFloating: Boolean) {
+    var addOpen by remember { mutableStateOf(false) }
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().then(if (!isFloating) Modifier.statusBarsPadding().padding(top = 34.dp, bottom = 52.dp) else Modifier.padding(6.dp))) {
+            Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text("Notes", style = MaterialTheme.typography.titleLarge)
+                Row { IconButton({ addOpen = true }) { Icon(Icons.Rounded.NoteAdd, null, tint = KaiyroAmber) }; if (!isFloating) IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, null) } }
+            }
+            LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(state.notes, key = { it.id }) { n ->
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(12.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(n.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                            IconButton({ state.copyClipboard("${n.title}\n${n.body}") }) { Icon(Icons.Rounded.ContentCopy, null, modifier = Modifier.size(16.dp)) }
+                            IconButton({ state.notes.remove(n) }) { Icon(Icons.Rounded.DeleteOutline, null, tint = KaiyroCrimson, modifier = Modifier.size(16.dp)) }
+                        }
+                        Text(n.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+    if (addOpen) {
+        var t by remember { mutableStateOf("") }; var b by remember { mutableStateOf("") }
+        AlertDialog(onDismissRequest = { addOpen = false }, title = { Text("New Note") }, text = { Column { OutlinedTextField(t, { t = it }, label = { Text("Title") }); OutlinedTextField(b, { b = it }, label = { Text("Body") }) } }, confirmButton = { Button({ state.notes.add(0, KaiyroNote(state.nextId(), t.ifBlank { "Note" }, b)); addOpen = false }) { Text("Save") } })
+    }
+}
+
+@Composable
+private fun KaiyroGalleryApp(state: KaiyroOsState) {
+    val walls = listOf(0 to "Dark Silk", 1 to "Obsidian Ridge", 2 to "Light Alabaster")
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween) { Text("Gallery (${state.capturedPhotosCount} photos)", style = MaterialTheme.typography.headlineMedium); IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, null) } }
+            LazyVerticalGrid(GridCells.Fixed(2), contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(walls) { (id, title) ->
+                    Column(Modifier.clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface)) {
+                        Box(Modifier.fillMaxWidth().aspectRatio(4f / 3f)) { KaiyroProceduralWallpaper(id) }
+                        Column(Modifier.padding(8.dp)) {
+                            Text(title, style = MaterialTheme.typography.titleMedium)
+                            Row { TextButton({ state.updateConfig { copy(wallpaperHomeId = id) }; state.showToast("Home updated") }) { Text("Home", fontSize = 10.sp) }; TextButton({ state.updateConfig { copy(wallpaperLockId = id) }; state.showToast("Lock updated") }) { Text("Lock", fontSize = 10.sp) } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroCameraApp(state: KaiyroOsState) {
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        KaiyroProceduralWallpaper(1)
+        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 38.dp, start = 16.dp, end = 16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Color(0x99000000)).padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Box(Modifier.size(8.dp).clip(CircleShape).background(KaiyroPrivacyGreen)); Text("CAM SIM ACTIVE", fontFamily = KaiyroMonoFont, fontSize = 10.sp, color = Color.White)
+            }
+            IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, contentDescription = null, tint = Color.White) }
+        }
+        Box(
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 72.dp).size(72.dp).clip(CircleShape).border(3.dp, Color.White, CircleShape).padding(6.dp).clip(CircleShape).background(Color.White)
+                .clickable { state.capturedPhotosCount += 1; state.showToast("Saved IMG_${state.capturedPhotosCount}.jpg") }
+        )
+    }
+}
+
+@Composable
+private fun KaiyroStoreApp(state: KaiyroOsState) {
+    val items = listOf(Triple("NovaBench", "com.sandbox.novabench", 18.4f), Triple("CodePad Studio", "com.sandbox.codepad", 22.4f), Triple("WavePlayer HiFi", "com.sandbox.waveplayer", 19.2f))
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 34.dp, bottom = 52.dp)) {
+            Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween) { Text("Kaiyro Store", style = MaterialTheme.typography.headlineMedium); IconButton({ state.goHome() }) { Icon(Icons.Rounded.Close, null) } }
+            LazyColumn(contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(items) { (name, pkg, mb) ->
+                    val installed = state.apps.any { it.packageName == pkg }
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        KaiyroAppIcon(pkg, size = 44.dp)
+                        Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleMedium); Text("$pkg · $mb MB", fontFamily = KaiyroMonoFont, fontSize = 10.sp) }
+                        if (installed) OutlinedButton({ state.launchApp(pkg) }) { Text("Open") } else Button({ state.downloadApk(name, pkg, "1.2.0", mb) }) { Text("Install") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KaiyroAppInfoScreen(app: KaiyroAppItem, state: KaiyroOsState) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(top = 36.dp, start = 16.dp, end = 16.dp, bottom = 56.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text("App Info", style = MaterialTheme.typography.headlineMedium); IconButton({ state.appInfoPkg = null }) { Icon(Icons.Rounded.Close, null) } }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                KaiyroAppIcon(app.packageName, size = 60.dp)
+                Column { Text(app.name, style = MaterialTheme.typography.headlineMedium); Text("${app.packageName} · v${app.version}", fontFamily = KaiyroMonoFont, fontSize = 10.sp) }
+            }
+            Text("Storage: APK ${app.apkSizeMb} MB · Data ${app.dataSizeMb} MB · Cache ${app.cacheSizeMb} MB", fontFamily = KaiyroMonoFont, fontSize = 11.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ state.recentApps.remove(app.packageName); state.showToast("Force stopped ${app.name}") }) { Text("Force Stop") }
+                if (!app.isSystem) Button({ state.apps.remove(app); state.appInfoPkg = null }, colors = ButtonDefaults.buttonColors(containerColor = KaiyroCrimson)) { Text("Uninstall") }
+            }
+        }
+    }
+}
