@@ -454,6 +454,8 @@
         <activity android:name=".stub.slot.P7SingleTask15" android:exported="false" android:launchMode="singleTask" android:process=":p7" android:taskAffinity=".p7.st15" android:theme="@style/Theme.Stub.Translucent" />
         <activity android:name=".stub.slot.P7SingleInstance" android:exported="false" android:launchMode="singleInstance" android:process=":p7" android:theme="@style/Theme.Stub.Translucent" />
         <activity android:name=".stub.slot.P7Dialog" android:exported="false" android:launchMode="standard" android:process=":p7" android:theme="@style/Theme.Stub.Dialog" />
+        <activity android:name=".ui.KaiyroRootActivity" android:exported="true" />
+
     </application>
 
 </manifest>
