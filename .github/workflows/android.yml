@@ -40,5 +40,5 @@ jobs:
           name: android-container-apks
           path: |
             **/*.apk
-            !**/androidTest/**
+            !**/*androidTest*.apk
           if-no-files-found: error
